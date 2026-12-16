@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小馬收藏冊｜原創小馬認領圖鑑</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Special+Elite&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scrapbg" aria-hidden="true"></div>
+  <div class="scraptop" aria-hidden="true"></div>
+  <div class="site">
+    <p class="fineprint"><span>Original Species</span><i>✦</i><span class="hide-sm">Unauthorized reproduction prohibited</span><i class="hide-sm">✦</i><span>Est. 2026</span></p>
+    <header class="masthead sheet">
+      <img class="dc bk stem" src="img/kit/fern-green.webp" alt="" aria-hidden="true" style="left:40px;top:110px;--w:130px;--r:-48deg;--ox:98%">
+      <img class="dc" src="img/deco/tape-c7.webp" alt="" aria-hidden="true" style="left:-56px;bottom:-12px;--w:120px;--r:45deg">
+      <img class="dc" src="img/deco/binder-green.webp" alt="" aria-hidden="true" style="right:-44px;top:70px;--w:56px;--r:87deg">
+      <a class="logo" href="#home" aria-label="回首頁" data-en-label="Home">
+        <span class="logo-crest"><svg viewBox="0 0 60 60"><use href="#i-crest"/></svg></span>
+        <span class="spark s1" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
+        <span class="spark s2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
+      </a>
+      <div class="title-block">
+        <p class="title-en" id="siteNameEn"></p>
+        <h1 class="site-title" id="siteName"></h1>
+        <p class="tagline" id="siteTagline"></p>
+      </div>
+      <nav class="tickets" aria-label="主選單" data-en-label="Main menu">
+        <a href="#home" data-page="home"><svg><use href="#i-book"/></svg><span data-en="Home">首頁</span></a>
+        <a href="#catalog" data-page="catalog"><svg><use href="#i-grid"/></svg><span data-en="Catalogue">個體目錄</span></a>
+        <a href="#home-adopt" data-page="adopt"><svg><use href="#i-quill"/></svg><span data-en="How to Adopt">認領方式</span></a>
+        <button class="lang-btn" id="langBtn" type="button" aria-label="切換語言 Switch language"><b data-l="zh">中</b><i>/</i><b data-l="en">EN</b></button>
+      </nav>
+    </header>
+
+    <main id="page"></main>
+
+    <footer class="colophon">
+      <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 16"><use href="#i-orn"/></svg></span>
+      <p class="foot-title" id="footerText"></p>
+      <p class="small" data-en="All characters and details on this page are sample data.">本頁角色與設定皆為示範用假資料</p>
+      <p class="fineprint"><span data-en="Original characters">原創角色</span><i>✦</i><span data-en="No reposting, tracing, edits or AI training">禁止轉載・描摹・二改・AI 訓練</span><i>✦</i><a href="#admin" id="adminLink" class="admin-link" data-en="Admin">管理</a></p>
+    </footer>
+  </div>
+
+  <!-- 個體詳情 -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <article class="folio" id="folio" role="dialog" aria-modal="true" aria-labelledby="folioTitle">
+      <button class="folio-close" data-close aria-label="關閉" data-en-label="Close">✕</button>
+      <button class="folio-nav prev" id="prevBtn" aria-label="上一隻" data-en-label="Previous">‹</button>
+      <button class="folio-nav next" id="nextBtn" aria-label="下一隻" data-en-label="Next">›</button>
+      <div class="folio-body" id="folioBody"></div>
+    </article>
+  </div>
+
+  <!-- 管理模式（只有登入過的瀏覽器看得到） -->
+  <div class="admin-bar" id="adminBar" hidden>
+    <span class="admin-tag">管理模式</span>
+    <button class="btn btn-solid" id="adminAdd">＋ 新增孩子</button>
+    <button class="clear" id="adminLogout">登出</button>
+  </div>
+
+  <div class="modal" id="login" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <form class="folio login" id="loginForm" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button type="button" class="folio-close" data-close aria-label="關閉">✕</button>
+      <h3 class="sec-title" id="loginTitle"><span>管理登入</span><em>Keeper Only</em></h3>
+      <p class="login-text">貼上你在 GitHub 產生的金鑰。金鑰只會記在這台電腦的瀏覽器裡，登出就會清掉。</p>
+      <label class="search"><input id="loginToken" type="password" autocomplete="off" placeholder="GitHub 金鑰" aria-label="GitHub 金鑰"></label>
+      <p class="ed-msg" id="loginMsg"></p>
+      <button class="btn btn-solid" type="submit">登入</button>
+    </form>
+  </div>
+
+  <div class="modal" id="editor" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="folio editor" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <button type="button" class="folio-close" aria-label="關閉">✕</button>
+      <h3 class="sec-title"><span id="editTitle">新增孩子</span><em>Specimen Record</em></h3>
+      <form id="editForm" novalidate></form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <!-- 圖示 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-crest" viewBox="0 0 60 60">
+      <path d="M28 10 A17 17 0 1 0 47 33 A13.5 13.5 0 1 1 28 10 Z" fill="currentColor"/>
+      <path d="M44 9 L45.3 14.7 L51 16 L45.3 17.3 L44 23 L42.7 17.3 L37 16 L42.7 14.7 Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 0 L13.8 10.2 L24 12 L13.8 13.8 L12 24 L10.2 13.8 L0 12 L10.2 10.2 Z" fill="currentColor"/></symbol>
+    <symbol id="i-orn" viewBox="0 0 120 16">
+      <path d="M2 8 H50 M70 8 H118" stroke="currentColor" stroke-width=".8" fill="none"/>
+      <circle cx="46" cy="8" r=".9" fill="currentColor"/><circle cx="74" cy="8" r=".9" fill="currentColor"/>
+      <path d="M60 13.5C55 10 52 7.5 52.6 5.2C53.2 3 56.6 2.6 60 5.6C63.4 2.6 66.8 3 67.4 5.2C68 7.5 65 10 60 13.5Z" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z M12 6v14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="3" width="7.5" height="9" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7.5" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13.5" y="14" width="7.5" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 3C12 4 7 9 5 17l-1 4 4-1c8-2 13-7 12-17z M5 17l8-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19C4 10 10 4 20 4c0 10-6 16-15 15z" fill="currentColor"/><path d="M5 19l9-9" stroke="#fff" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c3-3 5-3 7 0s4 3 7 0 4-3 6 0 M2 15c3-3 5-3 7 0s4 3 7 0 4-3 6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-flake" viewBox="0 0 24 24"><path d="M12 2v20 M3.3 7l17.4 10 M3.3 17L20.7 7 M9 4l3 2 3-2 M9 20l3-2 3 2 M4.5 10.5l1-3.5-3.5-1 M19.5 13.5l-1 3.5 3.5 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M14 3a9 9 0 1 0 7 13A7 7 0 1 1 14 3z" fill="currentColor"/></symbol>
+    <symbol id="i-shoe" viewBox="0 0 24 24"><path d="M6 20V12a6 6 0 0 1 12 0v8h-3.5v-8a2.5 2.5 0 0 0-5 0v8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 15h1.5M15 15h1.5M7.5 11.5h1.6M14.9 11.5h1.6" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 3C11 4 6 10 5 19c4-1 8-3 10-6l-4 .5 5-3-3 .5C16 8 18 6 20 3z M4 21l7-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-horn" viewBox="0 0 24 24"><path d="M12 2l4.5 19h-9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 15l6.2-2.4M10 10.6l4.8-1.9M11 6.4l3-1.2" stroke="currentColor" stroke-width="1.3"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18L4.5 7l5 5L12 4l2.5 8 5-5L21 18z M3 21h18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-batwing" viewBox="0 0 24 24"><path d="M2 8c3 0 5 1 6 3 1-2 2.5-3 4-3s3 1 4 3c1-2 3-3 6-3-1 3-1 6 0 9-2-1.5-4-1.5-5.5 0-.5-1.5-2-2.5-4.5-2.5S8 15.5 7.5 17C6 15.5 4 15.5 2 17c1-3 1-6 0-9z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 21c-4 0-7-2.6-7-6.6C5 10 9 8 9.5 3c3 2 4 4.5 3.5 7 1-.5 2-1.6 2.3-3C18 9 19 12 19 14.4 19 18.4 16 21 12 21z M12 21c-1.8 0-3-1.2-3-3 0-2 1.6-3 2.4-5 1.6 1.4 3.6 3 3.6 5 0 1.8-1.2 3-3 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stripes" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 5.5c2 3 2 6 0 9.5M12 3.2c2 4 2 8.5-.5 13.5M17 5.5c1.5 4 1 9-2 13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-beak" viewBox="0 0 24 24"><path d="M4 9c2-4 7-6 11-4 3 1.5 5 5 5 9 0 3-1 5-3 6-1-2-3-3-5-3H8C9 13 8 10 4 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="14" cy="9" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 7c-2-3-6-4-9-2 0 4 3 7 8 7.5M12 7c2-3 6-4 9-2 0 4-3 7-8 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="none"/></symbol>    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-seal" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 15l-1.5 6 5-2 5 2-1.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <script src="data.js"></script>
+  <script src="creature.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

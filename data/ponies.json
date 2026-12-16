@@ -1,0 +1,303 @@
+[
+  {
+    "id": "2026120101",
+    "name": "麥穗",
+    "nameEn": "Wheat",
+    "races": [
+      "earth"
+    ],
+    "sex": "♀",
+    "status": "available",
+    "price": 1200,
+    "traits": {
+      "mane": "curly",
+      "tail": "curly",
+      "pattern": "socks"
+    },
+    "palette": {
+      "coat": "#c9a46b",
+      "mane": "#7a4f2e",
+      "eye": "#4f6b3a",
+      "mark": "#f3ead6",
+      "extra": "#c9a46b"
+    },
+    "note": "喜歡在麥田邊打盹。",
+    "noteEn": "Loves napping at the edge of the wheat field."
+  },
+  {
+    "id": "2026120102",
+    "name": "",
+    "nameEn": "",
+    "races": [
+      "pegasus"
+    ],
+    "sex": "♂",
+    "status": "available",
+    "price": 1500,
+    "traits": {
+      "mane": "short",
+      "tail": "long",
+      "pattern": "none"
+    },
+    "palette": {
+      "coat": "#cfdbe6",
+      "mane": "#5c7e9e",
+      "eye": "#2f4f6a",
+      "mark": "#ffffff",
+      "extra": "#e8eef4"
+    },
+    "note": "",
+    "noteEn": ""
+  },
+  {
+    "id": "2026120301",
+    "name": "星霧",
+    "nameEn": "Star Mist",
+    "races": [
+      "unicorn"
+    ],
+    "sex": "♀",
+    "status": "hold",
+    "price": 1800,
+    "traits": {
+      "mane": "long",
+      "tail": "long",
+      "pattern": "star"
+    },
+    "palette": {
+      "coat": "#e7def0",
+      "mane": "#8a7fb0",
+      "eye": "#6f5aa0",
+      "mark": "#fff6d8",
+      "extra": "#f2e2b8"
+    },
+    "note": "角會在下雨前微微發亮。",
+    "noteEn": "Her horn glows faintly before it rains."
+  },
+  {
+    "id": "2026120501",
+    "name": "夜燈",
+    "nameEn": "Nightlight",
+    "races": [
+      "bat",
+      "seapony"
+    ],
+    "sex": "♂",
+    "status": "available",
+    "price": 1600,
+    "traits": {
+      "mane": "short",
+      "tail": "short",
+      "pattern": "none"
+    },
+    "palette": {
+      "coat": "#5a5470",
+      "mane": "#2e2a3d",
+      "eye": "#e0b85a",
+      "mark": "#8a84a3",
+      "extra": "#3e3950"
+    },
+    "note": "",
+    "noteEn": ""
+  },
+  {
+    "id": "2026120502",
+    "name": "",
+    "nameEn": "",
+    "races": [
+      "zebra"
+    ],
+    "sex": "♀",
+    "status": "adopted",
+    "price": 1400,
+    "traits": {
+      "mane": "short",
+      "tail": "short",
+      "pattern": "none"
+    },
+    "palette": {
+      "coat": "#f1ede4",
+      "mane": "#2b2724",
+      "eye": "#5f8a3a",
+      "mark": "#2b2724",
+      "extra": "#c9a46b"
+    },
+    "note": "",
+    "noteEn": ""
+  },
+  {
+    "id": "2026120801",
+    "name": "汐",
+    "nameEn": "Tide",
+    "races": [
+      "seapony"
+    ],
+    "sex": "♀",
+    "status": "available",
+    "price": 1700,
+    "traits": {
+      "mane": "long",
+      "tail": "long",
+      "pattern": "spots"
+    },
+    "palette": {
+      "coat": "#9cc7c2",
+      "mane": "#3f7f8a",
+      "eye": "#2f4f6a",
+      "mark": "#e8f4f0",
+      "extra": "#c3a6d6"
+    },
+    "note": "在潮池邊撿貝殼。",
+    "noteEn": "Collects shells by the tide pools."
+  },
+  {
+    "id": "2026121001",
+    "name": "赤焰",
+    "nameEn": "Ember",
+    "races": [
+      "kirin"
+    ],
+    "sex": "♂",
+    "status": "available",
+    "price": 2200,
+    "traits": {
+      "mane": "curly",
+      "tail": "long",
+      "pattern": "spots"
+    },
+    "palette": {
+      "coat": "#e9d3a6",
+      "mane": "#c0563f",
+      "eye": "#8a3a2a",
+      "mark": "#c99a5a",
+      "extra": "#d9a441"
+    },
+    "note": "生氣的時候鬃毛會冒出一點火星。",
+    "noteEn": "When he is angry, a few sparks fly from his mane."
+  },
+  {
+    "id": "2026121201",
+    "name": "",
+    "nameEn": "",
+    "races": [
+      "hippogriff"
+    ],
+    "sex": "♀",
+    "status": "hold",
+    "price": 2000,
+    "traits": {
+      "mane": "short",
+      "tail": "long",
+      "pattern": "none"
+    },
+    "palette": {
+      "coat": "#b89a72",
+      "mane": "#f1e6cf",
+      "eye": "#d9a441",
+      "mark": "#6b5236",
+      "extra": "#8a6a45"
+    },
+    "note": "",
+    "noteEn": ""
+  },
+  {
+    "id": "2026121202",
+    "name": "翠殼",
+    "nameEn": "Jade Shell",
+    "races": [
+      "changeling"
+    ],
+    "sex": "♂",
+    "status": "available",
+    "price": 1800,
+    "traits": {
+      "mane": "short",
+      "tail": "short",
+      "pattern": "none"
+    },
+    "palette": {
+      "coat": "#3f4a3a",
+      "mane": "#7fb07a",
+      "eye": "#a9d98a",
+      "mark": "#7fb07a",
+      "extra": "#cfe8c4"
+    },
+    "note": "",
+    "noteEn": ""
+  },
+  {
+    "id": "2026121401",
+    "name": "曉光",
+    "nameEn": "Dawnlight",
+    "races": [
+      "alicorn"
+    ],
+    "sex": "♀",
+    "status": "available",
+    "price": 3600,
+    "traits": {
+      "mane": "long",
+      "tail": "long",
+      "pattern": "star"
+    },
+    "palette": {
+      "coat": "#f6eadf",
+      "mane": "#e3a99a",
+      "eye": "#b8665a",
+      "mark": "#f0c96a",
+      "extra": "#f0c96a"
+    },
+    "note": "鬃毛的顏色會隨著日出慢慢變化。",
+    "noteEn": "Her mane slowly changes colour with the sunrise."
+  },
+  {
+    "id": "2026121501",
+    "name": "雲朵",
+    "nameEn": "Cloud",
+    "races": [
+      "pegasus"
+    ],
+    "sex": "♀",
+    "status": "available",
+    "price": 1500,
+    "traits": {
+      "mane": "braid",
+      "tail": "curly",
+      "pattern": "socks"
+    },
+    "palette": {
+      "coat": "#f4f1ea",
+      "mane": "#a9c4dc",
+      "eye": "#5c7e9e",
+      "mark": "#ffffff",
+      "extra": "#f4f1ea"
+    },
+    "note": "",
+    "noteEn": ""
+  },
+  {
+    "id": "2026121502",
+    "name": "",
+    "nameEn": "",
+    "races": [
+      "earth"
+    ],
+    "sex": "♂",
+    "status": "adopted",
+    "price": 1200,
+    "traits": {
+      "mane": "short",
+      "tail": "short",
+      "pattern": "spots"
+    },
+    "palette": {
+      "coat": "#8c6a4f",
+      "mane": "#3e2f24",
+      "eye": "#4f6b3a",
+      "mark": "#e9dcc4",
+      "extra": "#8c6a4f"
+    },
+    "note": "",
+    "noteEn": ""
+  }
+]
