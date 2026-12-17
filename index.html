@@ -4,10 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>小馬收藏冊｜原創小馬認領圖鑑</title>
+  <meta name="description" content="原創小馬個體認領圖鑑：每一隻都有自己的種族、毛色與個性。找到喜歡的孩子，私訊編號或到競標貼文出價就能認領。">
+  <!-- 表明不同意 AI 訓練與生成使用（不是每家都會遵守，但多一層表態） -->
+  <meta name="robots" content="noai, noimageai">
+  <!-- 分享到 LINE、FB、Discord 時的預覽卡片 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="小馬收藏冊 The Pony Folio">
+  <meta property="og:title" content="小馬收藏冊｜原創小馬認領圖鑑">
+  <meta property="og:description" content="原創小馬個體認領圖鑑：每一隻都有自己的種族、毛色與個性，找到喜歡的孩子就來認領吧。">
+  <meta property="og:url" content="https://mian-mian1205.github.io/adoption-archive/">
+  <meta property="og:image" content="https://mian-mian1205.github.io/adoption-archive/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="zh_TW">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#e5d9c3">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="img/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Special+Elite&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Special+Elite&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <!-- 白天／夜晚：上次選夜晚就先套上，避免載入時閃一下白天 -->
+  <script>try { if (localStorage.getItem('folio-theme') === 'night') { document.documentElement.dataset.theme = 'night'; document.querySelector('meta[name=theme-color]').content = '#1f1d22'; } } catch (e) {}</script>
 </head>
 <body>
   <div class="scrapbg" aria-hidden="true"></div>
@@ -15,16 +35,12 @@
   <div class="site">
     <p class="fineprint"><span>Original Species</span><i>✦</i><span class="hide-sm">Unauthorized reproduction prohibited</span><i class="hide-sm">✦</i><span>Est. 2026</span></p>
     <header class="masthead sheet">
-      <img class="dc bk stem" src="img/kit/fern-green.webp" alt="" aria-hidden="true" style="left:40px;top:110px;--w:130px;--r:-48deg;--ox:98%">
-      <img class="dc" src="img/deco/tape-c7.webp" alt="" aria-hidden="true" style="left:-56px;bottom:-12px;--w:120px;--r:45deg">
-      <img class="dc" src="img/deco/binder-green.webp" alt="" aria-hidden="true" style="right:-44px;top:70px;--w:56px;--r:87deg">
       <a class="logo" href="#home" aria-label="回首頁" data-en-label="Home">
         <span class="logo-crest"><svg viewBox="0 0 60 60"><use href="#i-crest"/></svg></span>
         <span class="spark s1" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
         <span class="spark s2" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-spark"/></svg></span>
       </a>
       <div class="title-block">
-        <p class="title-en" id="siteNameEn"></p>
         <h1 class="site-title" id="siteName"></h1>
         <p class="tagline" id="siteTagline"></p>
       </div>
@@ -33,6 +49,10 @@
         <a href="#catalog" data-page="catalog"><svg><use href="#i-grid"/></svg><span data-en="Catalogue">個體目錄</span></a>
         <a href="#home-adopt" data-page="adopt"><svg><use href="#i-quill"/></svg><span data-en="How to Adopt">認領方式</span></a>
         <button class="lang-btn" id="langBtn" type="button" aria-label="切換語言 Switch language"><b data-l="zh">中</b><i>/</i><b data-l="en">EN</b></button>
+        <button class="lang-btn theme-btn" id="themeBtn" type="button" aria-label="切換白天／夜晚" data-en-label="Switch day / night">
+          <svg class="t-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <svg class="t-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 4.2l.5 1.3 1.3.5-1.3.5-.5 1.3-.5-1.3-1.3-.5 1.3-.5z" fill="currentColor"/></svg>
+        </button>
       </nav>
     </header>
 
@@ -41,7 +61,6 @@
     <footer class="colophon">
       <span class="orn" aria-hidden="true"><svg viewBox="0 0 120 16"><use href="#i-orn"/></svg></span>
       <p class="foot-title" id="footerText"></p>
-      <p class="small" data-en="All characters and details on this page are sample data.">本頁角色與設定皆為示範用假資料</p>
       <p class="fineprint"><span data-en="Original characters">原創角色</span><i>✦</i><span data-en="No reposting, tracing, edits or AI training">禁止轉載・描摹・二改・AI 訓練</span><i>✦</i><a href="#admin" id="adminLink" class="admin-link" data-en="Admin">管理</a></p>
     </footer>
   </div>
@@ -68,7 +87,7 @@
     <div class="modal-backdrop" data-close></div>
     <form class="folio login" id="loginForm" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
       <button type="button" class="folio-close" data-close aria-label="關閉">✕</button>
-      <h3 class="sec-title" id="loginTitle"><span>管理登入</span><em>Keeper Only</em></h3>
+      <h3 class="sec-title" id="loginTitle"><span>管理登入</span></h3>
       <p class="login-text">貼上你在 GitHub 產生的金鑰。金鑰只會記在這台電腦的瀏覽器裡，登出就會清掉。</p>
       <label class="search"><input id="loginToken" type="password" autocomplete="off" placeholder="GitHub 金鑰" aria-label="GitHub 金鑰"></label>
       <p class="ed-msg" id="loginMsg"></p>
@@ -80,7 +99,7 @@
     <div class="modal-backdrop"></div>
     <div class="folio editor" role="dialog" aria-modal="true" aria-labelledby="editTitle">
       <button type="button" class="folio-close" aria-label="關閉">✕</button>
-      <h3 class="sec-title"><span id="editTitle">新增孩子</span><em>Specimen Record</em></h3>
+      <h3 class="sec-title"><span id="editTitle">新增孩子</span></h3>
       <form id="editForm" novalidate></form>
     </div>
   </div>
@@ -115,6 +134,7 @@
     <symbol id="i-beak" viewBox="0 0 24 24"><path d="M4 9c2-4 7-6 11-4 3 1.5 5 5 5 9 0 3-1 5-3 6-1-2-3-3-5-3H8C9 13 8 10 4 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="14" cy="9" r="1.2" fill="currentColor"/></symbol>
     <symbol id="i-bug" viewBox="0 0 24 24"><path d="M12 7c-2-3-6-4-9-2 0 4 3 7 8 7.5M12 7c2-3 6-4 9-2 0 4-3 7-8 7.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 6v14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16" r="1" fill="none"/></symbol>    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h12a2 2 0 0 1 0 4h-1v10a2.5 2.5 0 0 1-2.5 2.5H6a2.5 2.5 0 0 1 0-5h1V6a2 2 0 0 1 2-2M7 15.5h7.5a2.5 2.5 0 0 0 0 5M10 8.5h4M10 11.5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     <symbol id="i-seal" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 15l-1.5 6 5-2 5 2-1.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   </svg>

@@ -1,303 +1,176 @@
 [
   {
-    "id": "2026120101",
-    "name": "麥穗",
-    "nameEn": "Wheat",
+    "id": "2025070901",
+    "name": "SHIOMINE",
+    "nameEn": "SHIOMINE",
     "races": [
       "earth"
     ],
     "sex": "♀",
-    "status": "available",
-    "price": 1200,
-    "traits": {
-      "mane": "curly",
-      "tail": "curly",
-      "pattern": "socks"
-    },
-    "palette": {
-      "coat": "#c9a46b",
-      "mane": "#7a4f2e",
-      "eye": "#4f6b3a",
-      "mark": "#f3ead6",
-      "extra": "#c9a46b"
-    },
-    "note": "喜歡在麥田邊打盹。",
-    "noteEn": "Loves napping at the edge of the wheat field."
-  },
-  {
-    "id": "2026120102",
-    "name": "",
-    "nameEn": "",
-    "races": [
-      "pegasus"
-    ],
-    "sex": "♂",
-    "status": "available",
-    "price": 1500,
-    "traits": {
-      "mane": "short",
-      "tail": "long",
-      "pattern": "none"
-    },
-    "palette": {
-      "coat": "#cfdbe6",
-      "mane": "#5c7e9e",
-      "eye": "#2f4f6a",
-      "mark": "#ffffff",
-      "extra": "#e8eef4"
-    },
-    "note": "",
-    "noteEn": ""
-  },
-  {
-    "id": "2026120301",
-    "name": "星霧",
-    "nameEn": "Star Mist",
-    "races": [
-      "unicorn"
-    ],
-    "sex": "♀",
-    "status": "hold",
-    "price": 1800,
-    "traits": {
-      "mane": "long",
-      "tail": "long",
-      "pattern": "star"
-    },
-    "palette": {
-      "coat": "#e7def0",
-      "mane": "#8a7fb0",
-      "eye": "#6f5aa0",
-      "mark": "#fff6d8",
-      "extra": "#f2e2b8"
-    },
-    "note": "角會在下雨前微微發亮。",
-    "noteEn": "Her horn glows faintly before it rains."
-  },
-  {
-    "id": "2026120501",
-    "name": "夜燈",
-    "nameEn": "Nightlight",
-    "races": [
-      "bat",
-      "seapony"
-    ],
-    "sex": "♂",
-    "status": "available",
-    "price": 1600,
-    "traits": {
-      "mane": "short",
-      "tail": "short",
-      "pattern": "none"
-    },
-    "palette": {
-      "coat": "#5a5470",
-      "mane": "#2e2a3d",
-      "eye": "#e0b85a",
-      "mark": "#8a84a3",
-      "extra": "#3e3950"
-    },
-    "note": "",
-    "noteEn": ""
-  },
-  {
-    "id": "2026120502",
-    "name": "",
-    "nameEn": "",
-    "races": [
-      "zebra"
-    ],
-    "sex": "♀",
     "status": "adopted",
-    "price": 1400,
-    "traits": {
-      "mane": "short",
-      "tail": "short",
-      "pattern": "none"
-    },
-    "palette": {
-      "coat": "#f1ede4",
-      "mane": "#2b2724",
-      "eye": "#5f8a3a",
-      "mark": "#2b2724",
-      "extra": "#c9a46b"
-    },
-    "note": "",
-    "noteEn": ""
-  },
-  {
-    "id": "2026120801",
-    "name": "汐",
-    "nameEn": "Tide",
-    "races": [
-      "seapony"
-    ],
-    "sex": "♀",
-    "status": "available",
-    "price": 1700,
-    "traits": {
-      "mane": "long",
-      "tail": "long",
-      "pattern": "spots"
-    },
-    "palette": {
-      "coat": "#9cc7c2",
-      "mane": "#3f7f8a",
-      "eye": "#2f4f6a",
-      "mark": "#e8f4f0",
-      "extra": "#c3a6d6"
-    },
-    "note": "在潮池邊撿貝殼。",
-    "noteEn": "Collects shells by the tide pools."
-  },
-  {
-    "id": "2026121001",
-    "name": "赤焰",
-    "nameEn": "Ember",
-    "races": [
-      "kirin"
-    ],
-    "sex": "♂",
-    "status": "available",
-    "price": 2200,
-    "traits": {
-      "mane": "curly",
-      "tail": "long",
-      "pattern": "spots"
-    },
-    "palette": {
-      "coat": "#e9d3a6",
-      "mane": "#c0563f",
-      "eye": "#8a3a2a",
-      "mark": "#c99a5a",
-      "extra": "#d9a441"
-    },
-    "note": "生氣的時候鬃毛會冒出一點火星。",
-    "noteEn": "When he is angry, a few sparks fly from his mane."
-  },
-  {
-    "id": "2026121201",
-    "name": "",
-    "nameEn": "",
-    "races": [
-      "hippogriff"
-    ],
-    "sex": "♀",
-    "status": "hold",
     "price": 2000,
+    "sale": "auction",
+    "start": 800,
+    "step": 50,
+    "post": "https://www.facebook.com/share/p/1AMLpj8K5h/",
+    "ends": "",
+    "sold": 900,
+    "crop": {
+      "x": 32,
+      "y": 0,
+      "z": 1.06
+    },
     "traits": {
-      "mane": "short",
-      "tail": "long",
-      "pattern": "none"
-    },
-    "palette": {
-      "coat": "#b89a72",
-      "mane": "#f1e6cf",
-      "eye": "#d9a441",
-      "mark": "#6b5236",
-      "extra": "#8a6a45"
-    },
-    "note": "",
-    "noteEn": ""
-  },
-  {
-    "id": "2026121202",
-    "name": "翠殼",
-    "nameEn": "Jade Shell",
-    "races": [
-      "changeling"
-    ],
-    "sex": "♂",
-    "status": "available",
-    "price": 1800,
-    "traits": {
-      "mane": "short",
-      "tail": "short",
-      "pattern": "none"
-    },
-    "palette": {
-      "coat": "#3f4a3a",
-      "mane": "#7fb07a",
-      "eye": "#a9d98a",
-      "mark": "#7fb07a",
-      "extra": "#cfe8c4"
-    },
-    "note": "",
-    "noteEn": ""
-  },
-  {
-    "id": "2026121401",
-    "name": "曉光",
-    "nameEn": "Dawnlight",
-    "races": [
-      "alicorn"
-    ],
-    "sex": "♀",
-    "status": "available",
-    "price": 3600,
-    "traits": {
-      "mane": "long",
-      "tail": "long",
-      "pattern": "star"
-    },
-    "palette": {
-      "coat": "#f6eadf",
-      "mane": "#e3a99a",
-      "eye": "#b8665a",
-      "mark": "#f0c96a",
-      "extra": "#f0c96a"
-    },
-    "note": "鬃毛的顏色會隨著日出慢慢變化。",
-    "noteEn": "Her mane slowly changes colour with the sunrise."
-  },
-  {
-    "id": "2026121501",
-    "name": "雲朵",
-    "nameEn": "Cloud",
-    "races": [
-      "pegasus"
-    ],
-    "sex": "♀",
-    "status": "available",
-    "price": 1500,
-    "traits": {
-      "mane": "braid",
+      "mane": "curly",
       "tail": "curly",
       "pattern": "socks"
     },
     "palette": {
-      "coat": "#f4f1ea",
-      "mane": "#a9c4dc",
-      "eye": "#5c7e9e",
-      "mark": "#ffffff",
-      "extra": "#f4f1ea"
+      "coat": "#b1a0dd",
+      "mane": "#2a3e89",
+      "eye": "#a278a8",
+      "mark": "#4c41a4",
+      "extra": "#fff0ff"
     },
     "note": "",
-    "noteEn": ""
+    "noteEn": "",
+    "image": "img/ponies/2025070901-mxrny28y.webp",
+    "colors": {
+      "coat": [
+        "#b1a0dd"
+      ],
+      "mane": [
+        "#ad9cd5",
+        "#5a51a7",
+        "#23157e",
+        "#f3ece3"
+      ],
+      "tail": [
+        "#304489",
+        "#5765d3",
+        "#d0c8fb"
+      ],
+      "eye": [
+        "#a278a8"
+      ],
+      "mark": [
+        "#bfb1fc"
+      ]
+    },
+    "story": "背景故事(可忽略)\n\n她是一隻身體不斷流著星辰的陸馬\n體型比一般的小馬還矮小一點\n總是懶洋洋地躺在枕頭上，眼神迷離\n不是在打瞌睡，就是準備入夢\n你喊她三次才會翻個身睜眼的類型\n\n────── ⋆⋅✦⋅⋆ ──────\n\n✦ 性格\n安靜內向、遲鈍、超級愛賴床\n✦ 興趣\n收集不同的枕頭和寫夢境日記\n✦ 習慣\n說話很輕柔，常常邊講邊打呵欠\n✦ 喜歡的味道\n棉花糖、雲朵的味道、薰衣草\n✦ 怕的東西\n鬧鐘聲、太強的日光、被叫太多次",
+    "storyEn": "Background story (can be ignored)\n\nShiomine is an Earth Pony whose body constantly flows with stardust.\nShe's a little smaller than most ponies.\nAlways lazily lounging on her pillow with a sleepy, hazy gaze.\nShe's either dozing off or about to drift into a dream.\nYou'll have to call her name three times before she finally opens her eyes.💫\n\n────── ⋆⋅✦⋅⋆ ──────\n\n✦ Personality\n・Quiet, introverted, and a little slow-paced.\n\n✦ Hobbies\n・Collecting all kinds of pillows\n・Keeping a dream journal\n\n✦ Habits\n・Speaks in a soft, sleepy voice\n・Often yawns while talking\n\n✦ Favorite Scents\n・Marshmallows, clouds, and lavender\n\n✦ Fears\n・Alarm clocks\n・Harsh sunlight\n・Being called too many times",
+    "inspo": "🫠⭐️🛌"
   },
   {
-    "id": "2026121502",
-    "name": "",
-    "nameEn": "",
+    "id": "2025081901",
+    "name": "摩涅爾 × 格樂米 × 柯格尼斯",
+    "nameEn": "Mournel × Glemy × Cognyx",
     "races": [
       "earth"
     ],
-    "sex": "♂",
+    "sex": "♀",
     "status": "adopted",
-    "price": 1200,
+    "currency": "USD",
+    "price": 65,
+    "sale": "auction",
+    "start": 25,
+    "step": 1,
+    "sold": 25,
+    "post": "https://www.facebook.com/share/p/1AMLpj8K5h/",
     "traits": {
-      "mane": "short",
-      "tail": "short",
+      "mane": "curly",
+      "tail": "curly",
       "pattern": "spots"
     },
+    "colors": {
+      "coat": [
+        "#e0d8b4",
+        "#f1ecdf"
+      ],
+      "mane": [
+        "#b94855",
+        "#e8ccbe"
+      ],
+      "tail": [
+        "#b94855",
+        "#e8ccbe"
+      ],
+      "eye": [
+        "#9f6766"
+      ],
+      "mark": [
+        "#9a6461",
+        "#c58c82"
+      ]
+    },
     "palette": {
-      "coat": "#8c6a4f",
-      "mane": "#3e2f24",
-      "eye": "#4f6b3a",
-      "mark": "#e9dcc4",
-      "extra": "#8c6a4f"
+      "coat": "#e0d8b4",
+      "mane": "#b94855",
+      "eye": "#9f6766",
+      "mark": "#9a6461",
+      "extra": "#e0d8b4"
     },
     "note": "",
-    "noteEn": ""
+    "noteEn": "",
+    "inspo": "😭🥳🤔😙🎶🍄",
+    "image": "img/ponies/2025081901-mxrxq8pn.webp",
+    "story": "背景故事(可忽略)\n\n牠們是三個靈魂共生一體的蘑菇小馬，雖然各自沉浸在自己的世界裡，但彼此之間有著深厚的連結。\n\n🎭 個性\n✦右邊的頭（Mournel 摩涅爾）\n- 敏感、溫柔，容易因為小事而流淚。\n- 容易感受到他人的情緒波動，是三者中最富有同理心的。\n- 眼淚有療癒效果，能安撫焦躁的情緒和加快小傷口的癒合。\n\n✦中間的頭（Glemy 格樂米）\n- 活潑、樂天，總是帶來快樂。\n- 喜歡吹奏樂器或哼歌。\n- 有點調皮，會用小惡作劇讓其他人笑起來。\n\n✦左邊的頭（Cognyx 柯格尼斯)\n- 冷靜、理智，常常皺著眉在沉思或聽音樂。\n- 擅長分析與規劃，是主要幫忙做決定的角色。\n- 偶爾會念奇怪的咒語或詩句，能與大地或菌絲溝通。\n\n🍄 其他\n- 出生於一片古老的蘑菇森林，是由三個不同靈魂融合而成。\n- 身體上布滿蘑菇的斑點，會隨季節產生顏色變化。\n- 雖然三顆頭經常各做各的事，但在重要時刻會協力一致。\n- 夢境是相連的。",
+    "storyEn": "Background story (can be ignored)\n\nThey are a mushroom pony with three souls coexisting in one body. They have a deep connection with each other.\n\n🎭 Personality\n✦Right head（Mournel 摩涅爾）\n- Gentle and soft, easy to cry over the smallest things.\n- Feels other people’s emotions easily, the most empathetic of the three.\n- Their tears have the power to soothe—to calm a restless heart and even speed the healing of minor wounds.\n\n✦Middle head（Glemy 格樂米）\n- Cheerful and full of energy, always spreading joy.\n- Loves to play little tunes on instruments or hum songs.\n- A bit mischievous, likes to pull small pranks just to make the others laugh.\n\n✦Left head（Cognyx 柯格尼斯）\n- Calm and rational, often frowning in thought or listening to music quietly.\n- The thinker and planner of the trio, usually the one making decisions.\n- Sometimes, she will chant strange spells or poems, can communicate with the earth or mycelium.\n\n🍄 Other\n- They were born in an ancient mushroom forest and are the fusion of three different souls.\n- Their body is covered in mushroom spots that change colors with the seasons.\n- While each one often does its own thing, in critical moments they come together perfectly in sync.\n- Their dreams are all linked."
+  },
+  {
+    "id": "2025050401",
+    "name": "潔絲特",
+    "nameEn": "Rift Jester",
+    "sex": "♀",
+    "status": "available",
+    "currency": "USD",
+    "price": 65,
+    "sale": "fixed",
+    "shop": "https://vgen.co/mianmian1205/product/adopt-rift-jester-/b02e7386-ab83-4950-9484-beee712e66fd",
+    "traits": {
+      "mane": "curly",
+      "tail": "long",
+      "pattern": "spots"
+    },
+    "colors": {
+      "coat": [
+        "#f06371",
+        "#faf5e7"
+      ],
+      "mane": [
+        "#feeac0",
+        "#fa7787",
+        "#77c6fe"
+      ],
+      "tail": [
+        "#f06371",
+        "#faf5e7",
+        "#77c6fe"
+      ],
+      "eye": [
+        "#6cb3ee",
+        "#dd6a7d"
+      ],
+      "mark": [
+        "#82b4f9",
+        "#ffc897"
+      ]
+    },
+    "palette": {
+      "coat": "#f06371",
+      "mane": "#feeac0",
+      "eye": "#6cb3ee",
+      "mark": "#82b4f9",
+      "extra": "#f06371"
+    },
+    "note": "",
+    "noteEn": "",
+    "inspo": "🐊🤡🕳️",
+    "story": "背景故事(可忽略)\n\n她是一隻能撕開空間、在裂口之間穿梭的小馬\n身形靈活修長，尾巴像鱷魚強韌\n總是掛著燦爛的笑容，動作誇張又輕快\n有時候她會突然消失在原地\n然後從你腳邊冒出來嚇嚇你\n\n✦ 性格\n古怪活潑、難以預測、帶點惡趣味、有好奇心\n喜歡看事情「失控」，但不一定帶有惡意，只是覺得有趣\n情緒切換很快，上一秒在笑，下一秒可能安靜觀察某個東西\n\n✦ 興趣\n打開各種奇怪的傳送門（有時候不知道會去哪）\n\n✦ 習慣\n說話會像表演一樣的語氣，偶爾突然壓低聲音\n經常一半身體探進洞裡，只留一隻腳在外面晃\n\n✦ 喜歡的東西\n有回音的空間、未知的出口\n誇張的笑聲、驚訝表情\n差一點就出事的瞬間\n\n✦ 討厭 / 怕的東西\n擁擠狹小的空間\n太過穩定、沒有變化的環境\n\n✦ 能力補充\n裂口會記住情緒\n快樂時打開的門 → 顏色明亮、鮮豔\n恐懼時打開的門 → 顏色詭譎、邊緣鋸齒狀、不穩定",
+    "storyEn": "Background story (can be ignored)\n\nShe can tear open space and travel through rifts.\nSlim and agile, with a strong crocodile's tail.\nAlways wearing a bright, playful smile, moving in exaggerated, bouncy ways.\nSometimes she just disappears out of nowhere then pops up right by your feet just to scare you for fun.\n\n✦ Personality\n・Weirdly cheerful, unpredictable, a bit mischievous, and super curious.\n・She likes watching things go a little “out of control”—not out of malice, just because it’s fun to her.\n・Her mood shifts fast: laughing one second, quietly staring at something the next.\n✦ Hobbies\n・Opening portals (sometimes she has no idea where they lead).\n✦ Habits\n・Talks like she’s putting on a show, sometimes suddenly lowering her voice.\n・Often sticks half her body into a portal.\n✦ Likes\n・Echoey spaces, and unknown destinations.\n・Big reactions, dramatic laughter, surprised faces.\n・Those “almost went wrong” moments.\n✦ Dislikes / Fears\n・Tight, cramped spaces.\n・Environments that are too stable or unchanging.\n✦ Notes\n・Rifts “remember” emotions.\n(When opened in joy → bright, colorful, vivid.)\n(When opened in fear → eerie colors, jagged edges, unstable.)",
+    "races": [
+      "special"
+    ],
+    "image": "img/ponies/2025050401-mxry4d3u.webp"
   }
 ]
