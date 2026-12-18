@@ -73,6 +73,7 @@
   //  - 動植物在同一頁只出現一次（首頁、目錄頁各算一頁）
   // 每項：[素材, 左 L／右 R, 離區塊上緣多遠, 寬, 角度]
   // 素材（2026-12-19 使用者確認）：舊的只留迴紋針 pclip-gold、長尾夾 binder-dark、星星 star-a，其他都用使用者新給的（img/cut）
+  // 方形牛皮紙吊牌 img/cut/tag-rect.webp 不當旁邊的裝飾，圖檔先保留以後可能會用
   const DECO = {
     frontis: [
       ['pansy', 'L', '30px', 84, -12],
@@ -94,7 +95,6 @@
     ],
     adopt: [
       ['bouquet-tape', 'L', '20px', 92, -10],
-      ['tag-rect', 'L', '62%', 52, 8],
       ['blossoms', 'R', '30%', 92, 12],
     ],
     catalog: [
@@ -403,6 +403,24 @@
     </button>`;
   }
 
+  // ---- 動態效果：往下捲才淡入、換頁淡入（系統設定「減少動態效果」時都不做） ----
+  const calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = !calmMotion && 'IntersectionObserver' in window ? new IntersectionObserver(es => {
+    for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }, { rootMargin: '0px 0px -6% 0px' }) : null;
+  if (io) document.documentElement.classList.add('reveal-on');
+  // 區塊只淡入；卡片由下往上浮出，同一排從左到右依序出現
+  function reveal(root) {
+    if (!io) return;
+    root.querySelectorAll('.sheet.chapter').forEach(el => { if (!el.classList.contains('rv')) { el.classList.add('rv', 'rv-fade'); io.observe(el); } });
+    root.querySelectorAll('.plate, .sub-card, .tag').forEach(el => {
+      if (el.classList.contains('rv')) return;
+      el.classList.add('rv'); el.style.setProperty('--rd', ([...el.parentElement.children].indexOf(el) % 5) * .07 + 's');
+      io.observe(el);
+    });
+  }
+  const fadeIn = el => { if (calmMotion || !el) return; el.classList.remove('pg-in'); void el.offsetWidth; el.classList.add('pg-in'); };
+
   // ---- 首頁 ----
   function renderHome() {
     const latest = list.slice().sort(byNew).slice(0, 4);
@@ -479,6 +497,7 @@
     }));
     bindCards(latest);
     bindRules();
+    fadeIn(page); reveal(page);
     rescatter();
     $('.front-fig', page).addEventListener('click', () => openDetail([featured], 0));
   }
@@ -566,6 +585,7 @@
     $('#clear').addEventListener('click', () => {
       filters.race.clear(); filters.status.clear(); filters.sale.clear(); filters.q = ''; renderCatalog();
     });
+    fadeIn(page);
     drawGrid();
   }
 
@@ -582,6 +602,7 @@
     $('#count').textContent = tx(`共 ${rows.length} 隻`, `${rows.length} ${rows.length === 1 ? 'pony' : 'ponies'}`);
     $('#grid').innerHTML = rows.length ? rows.map(card).join('') : `<p class="empty">${tx('這一頁還是空白的，換個條件試試。', 'This page is still blank. Try other filters.')}</p>`;
     bindCards(rows);
+    reveal(page);
     rescatter();
   }
 
@@ -596,7 +617,9 @@
   // 打開詳情時網址變成 #p/編號（可以分享單隻），關掉時換回原本的網址
   let baseHash = '#home';
   const ponyUrl = s => `${location.href.split('#')[0]}#p/${s.id}`;
+  let closeT;
   function openDetail(rows, i) {
+    clearTimeout(closeT); modal.classList.remove('closing');
     openList = rows; openIndex = i;
     if (!location.hash.startsWith('#p/')) baseHash = location.hash || '#home';
     drawDetail();
@@ -604,8 +627,11 @@
     document.body.classList.add('locked');
     placeWheel();
   }
+  // 關掉時先淡出（0.2 秒）再藏起來
   function closeDetail() {
-    modal.hidden = true; document.body.classList.remove('locked');
+    if (modal.hidden || modal.classList.contains('closing')) return;
+    const done = () => { modal.classList.remove('closing'); modal.hidden = true; document.body.classList.remove('locked'); };
+    if (calmMotion) done(); else { modal.classList.add('closing'); closeT = setTimeout(done, 200); }
     if (location.hash.startsWith('#p/')) history.replaceState(null, '', baseHash);
   }
 
@@ -861,7 +887,7 @@
     });
   }
 
-  function step(d) { openIndex = (openIndex + d + openList.length) % openList.length; drawDetail(); }
+  function step(d) { openIndex = (openIndex + d + openList.length) % openList.length; drawDetail(); fadeIn($('#folioBody')); }
   $('#prevBtn').addEventListener('click', () => step(-1));
   $('#nextBtn').addEventListener('click', () => step(1));
   modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeDetail));
@@ -872,10 +898,13 @@
     if (e.key === 'ArrowRight') step(1);
   });
 
-  let tt;
+  // 提示訊息：滑進來、停 2.6 秒、淡出後藏起來
+  let tt, th;
   function toast(msg) {
-    const t = $('#toast'); t.textContent = msg; t.hidden = false;
-    clearTimeout(tt); tt = setTimeout(() => (t.hidden = true), 2600);
+    const t = $('#toast'); t.textContent = msg;
+    clearTimeout(tt); clearTimeout(th);
+    t.hidden = false; void t.offsetWidth; t.classList.add('show');
+    tt = setTimeout(() => { t.classList.remove('show'); th = setTimeout(() => (t.hidden = true), 300); }, 2600);
   }
 
   // ============================================================
