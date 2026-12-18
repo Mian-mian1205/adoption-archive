@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Special+Elite&family=Noto+Serif+TC:wght@400;600;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261219k">
   <!-- 白天／夜晚：上次選夜晚就先套上，避免載入時閃一下白天 -->
   <script>try { if (localStorage.getItem('folio-theme') === 'night') { document.documentElement.dataset.theme = 'night'; document.querySelector('meta[name=theme-color]').content = '#1f1d22'; } } catch (e) {}</script>
 </head>
@@ -68,6 +68,7 @@
   <!-- 個體詳情 -->
   <div class="modal" id="modal" hidden>
     <div class="modal-backdrop" data-close></div>
+    <div class="cwheel-wrap" id="cwheel" tabindex="0" role="img" aria-label="色票輪盤，可拖曳、滾輪或方向鍵轉動" data-en-label="Colour wheel. Drag, scroll or use arrow keys to turn" hidden></div>
     <article class="folio" id="folio" role="dialog" aria-modal="true" aria-labelledby="folioTitle">
       <button class="folio-close" data-close aria-label="關閉" data-en-label="Close">✕</button>
       <button class="folio-nav prev" id="prevBtn" aria-label="上一隻" data-en-label="Previous">‹</button>
@@ -139,8 +140,8 @@
     <symbol id="i-seal" viewBox="0 0 24 24"><circle cx="12" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 15l-1.5 6 5-2 5 2-1.5-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
   </svg>
 
-  <script src="data.js"></script>
-  <script src="creature.js"></script>
-  <script src="app.js"></script>
+  <script src="data.js?v=20261219k"></script>
+  <script src="creature.js?v=20261219k"></script>
+  <script src="app.js?v=20261219k"></script>
 </body>
 </html>

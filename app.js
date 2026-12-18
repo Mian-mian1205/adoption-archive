@@ -72,54 +72,76 @@
   //  - 空白處放不下（視窗太窄）就不顯示，見 fitDeco()
   //  - 動植物在同一頁只出現一次（首頁、目錄頁各算一頁）
   // 每項：[素材, 左 L／右 R, 離區塊上緣多遠, 寬, 角度]
+  // 素材（2026-12-19 使用者確認）：舊的只留迴紋針 pclip-gold、長尾夾 binder-dark、星星 star-a，其他都用使用者新給的（img/cut）
   const DECO = {
     frontis: [
-      ['daisy-vintage', 'L', '30px', 104, -12],
-      ['star-a', 'L', '62%', 42, -8],
-      ['wax-bronze', 'R', '40px', 76, -10],
-      ['washi-p7', 'R', '52%', 120, -35],
+      ['pansy', 'L', '30px', 84, -12],
+      ['star-a', 'L', '62%', 40, -8],
+      ['wax-red', 'R', '40px', 62, -10],
+      ['postmark-ink', 'R', '55%', 104, -8],
     ],
     recent: [
-      ['tape-a10', 'L', '40px', 120, -30],
-      ['heart-b', 'L', '60%', 42, 10],
-      ['alyssum', 'R', '20px', 112, 8],
-      ['binder-dark', 'R', '68%', 54, 12],
+      ['tag-point', 'L', '40px', 54, -14],
+      ['butterfly', 'L', '60%', 72, 10],
+      ['doily', 'R', '20px', 88, 0],
+      ['binder-dark', 'R', '68%', 52, 12],
     ],
     subs: [
-      ['bow-linen', 'L', '30px', 90, -12],
-      ['wax-green', 'L', '62%', 72, 8],
-      ['gypso-dried', 'R', '40px', 104, -8],
-      ['bulldog-a', 'R', '70%', 60, -8],
+      ['bow-script', 'L', '30px', 82, -10],
+      ['star-paper', 'L', '62%', 60, 8],
+      ['postmark-paper', 'R', '40px', 96, -6],
+      ['clip-blue', 'R', '70%', 60, -8],
     ],
     adopt: [
-      ['daisy-pressed', 'L', '20px', 104, -10],
-      ['star-c', 'L', '62%', 42, 8],
-      ['washi-p14', 'R', '30%', 120, 35],
+      ['bouquet-tape', 'L', '20px', 92, -10],
+      ['tag-rect', 'L', '62%', 52, 8],
+      ['blossoms', 'R', '30%', 92, 12],
     ],
     catalog: [
-      ['daisy-vintage', 'L', '30px', 104, -12],
-      ['card-grid-heart', 'L', '22%', 104, -6],
-      ['star-d', 'L', '52%', 42, -6],
-      ['bow-ribbon', 'L', '76%', 86, -10],
-      ['washi-gingham', 'R', '40px', 120, 35],
-      ['wax-crest', 'R', '16%', 74, 10],
-      ['card-kraft-flower', 'R', '38%', 104, 6],
-      ['gypso-dried', 'R', '68%', 104, -8],
+      ['pansy', 'L', '30px', 80, -12],
+      ['tag-point', 'L', '24%', 52, -6],
+      ['star-a', 'L', '52%', 40, -6],
+      ['bow-script', 'L', '76%', 80, -10],
+      ['wax-red', 'R', '40px', 60, 10],
+      ['postmark-paper', 'R', '20%', 92, 6],
+      ['butterfly', 'R', '44%', 70, -8],
+      ['binder-dark', 'R', '70%', 52, 12],
     ],
     folio: [],
   };
   const DECO_GAP = 34;   // 小物和區塊之間至少留多少空隙（px）
-  // 素材來源：底紙（img/scrap，預先轉好的 WebP）、原本的花草與拼貼角（img/kit），其他小物是使用者新給的素材（img/deco）
-  const KIT = new Set(['daisy-pressed', 'daisy-vintage', 'alyssum', 'gypso-dried', 'news-fr']);
-  // 花草莖底部在圖片寬度的哪個位置（%）
-  // 有紙紋濾鏡的大張紙、手寫信已預先轉成 WebP 圖片（瀏覽器不用每次即時運算紙紋）
-  const RASTER = new Set(['big-news', 'big-lined', 'news-eng', 'big-script', 'big-grid', 'big-kraft',
-    'big-book', 'letter-a']);
-  const srcOf = n => RASTER.has(n) ? `img/scrap/${n}.webp` : KIT.has(n) ? `img/kit/${n}.webp` : `img/deco/${n}.webp`;
+  // 素材來源：邊紙 img/paper、小物和花草 img/cut（都是使用者 2026-12-19 給的素材去背），保留的舊小物在 img/deco
+
+  // 四周的拼貼邊紙（使用者 2026-12-19 給的素材，img/paper）：[高寬比, 哪裡是實心的紙（20×20 格，每格 1 位元，16 進位）]
+  const PAPER = {
+    'stamp-letter': [1.001, '000007fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe00000'],
+    'news-collage': [1.163, '000000100007c000fe000ff801ff803ffc03ffe07fff07fff87fffc3fffe3fffe1fffe0fff80ff8003f8000f8000f8000000'],
+    'grid-sheet': [0.665, '000003fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe00000'],
+    'coffee-letter': [1.348, 'ffffeffff0fffe0fffc0fff80fff80ffe00ffc00ff800ff800ff000fe000fc000fc000f0000f0000e0000c0000c000000000'],
+    'letter-johnson': [1.049, '003e03ffe0ffff0ffff0ffff0ffff0ffff8ffff8ffff8ffff8ffff8ffff8ffff8ffff8ffff8ffffcffffeffffeffffe00000'],
+    'type-wave': [0.697, '00000003c063ffc7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7ff82702004000000000'],
+    'lorem-aged': [1.063, 'ffffcffffcffff0ffff0fffe0fffc0fff00ffc00ffc00ff800ff800ff800ff800ff800ff000fc000f0000e0000c000000000'],
+    'grid-kraft': [0.423, '000007fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffe7fffc7fffc7fffc7fff800000'],
+    'script-shard': [0.602, '0000000000000060000e0000e000fe00ffe03ffe07ffe0fffe1fffe7fffe3fffe05ffe01ffe003fe003fe001fc000fc00000'],
+    'news-band': [0.413, '00000100003c0003e0003f8003fc003fe003ff003ffc03fff03fffe3ffff3ffff7ffff7ffff7ffff7ffff7ffff7ffff441fc'],
+    'letter-torn': [1.531, '000007fff87fff07ffe07ffc07fe007fc007fc007f80079000700007800078000780007c0007c0007e0007e0007600000000'],
+    'script-band': [0.478, '00000001fe00ffe7fffeffffeffffeffffeffffeffffeffffefffffffffffffffffffffffff003ff001ff000ff0007f00000'],
+    'news-point': [0.529, '00000c0000c0000d8000ffe00fff00fffc0ffff0ffffeffffeffffcffff0fffe0fffc0ffe00ff000fe000f0000c000000000'],
+    'grid-strip': [0.346, '000000707e7fffeffffeffffe7fffe7fffe7fffe7fffe7fffc7fffc7fffc7fffc7fff87fff87fff87fff87fff07c30000000'],
+    'script-top': [0.664, '000007dff83fff81fff81fffc0fffc0fffc07ffc07ffc07ffc03ffc01ffc00ffc007fc003fc003fc001fc000fe000fe00000'],
+    'floral-strip': [1.001, '00000000070000f0003e0003c0007c000fc001f8037f00ffe00ffc01fe001fc001f8003e0007800070000f0000a000000000'],
+  };
+  const MASK = {};
+  for (const [n, [, hex]] of Object.entries(PAPER)) MASK[n] = [...hex].flatMap(h => [...parseInt(h, 16).toString(2).padStart(4, '0')].map(Number));
+  const OLD_KEEP = new Set(['binder-dark', 'star-a']);
+  const srcOf = n => PAPER[n] ? `img/paper/${n}.webp` : OLD_KEEP.has(n) ? `img/deco/${n}.webp` : `img/cut/${n}.webp`;
   const piece = (n, cls, style) =>
     `<img class="${cls}" src="${srcOf(n)}" alt="" aria-hidden="true" loading="lazy" decoding="async" style="${style}">`;
   const deco = key => DECO[key].map(([n, side, top, w, r]) =>
-    piece(n, 'dc side side-' + side, `${side === 'L' ? 'right' : 'left'}:calc(100% + var(--push, ${DECO_GAP}px));top:${top};--w:${w}px;--r:${r}deg`)).join('');
+    piece(n, 'dc side side-' + side, `${side === 'L' ? 'right' : 'left'}:calc(100% + var(--push, ${DECO_GAP}px));top:${top};--w:${w}px;--r:${r}deg`)
+      .replace('loading="lazy"', 'loading="eager"')).join('');
+  // 小物圖片載入後才知道實際大小，載完再重新排一次位置
+  document.addEventListener('load', e => { if (e.target.classList && e.target.classList.contains('dc')) rescatter(); }, true);
   // 卡片上的名字不換行：太長就把字縮小到剛好放得下（最小 10px）
   function fitNames() {
     document.querySelectorAll('.plate-name').forEach(el => {
@@ -129,33 +151,84 @@
       while (el.scrollWidth > box && fs > 10) el.style.fontSize = (fs -= .5) + 'px';
     });
   }
-  // 左右空白放不下的小物先藏起來（整個要在畫面內，旋轉後的外框也算）
-  function fitDeco() {
-    const W = document.documentElement.clientWidth;
+  // 頁面上的點 (X, Y) 有沒有落在這張紙實心的地方（把點轉回紙張自己的座標，再查格子）
+  const paperAt = (p, X, Y) => {
+    const a = p.rot * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = X - p.x - p.w / 2, dy = Y - p.y - p.h / 2;
+    const u = dx * c + dy * s + p.w / 2, v = -dx * s + dy * c + p.h / 2;
+    if (u < 0 || v < 0 || u >= p.w || v >= p.h) return false;
+    return MASK[p.n][Math.floor(v / p.h * 20) * 20 + Math.floor(u / p.w * 20)] === 1;
+  };
+  // 小物整個（外框四周再多 6px）底下都有紙
+  const onPaper = (papers, x, y, w, h) => {
+    for (let i = 0; i <= 4; i++) for (let j = 0; j <= 4; j++) {
+      const X = x - 6 + (w + 12) * i / 4, Y = y - 6 + (h + 12) * j / 4;
+      if (!papers.some(p => paperAt(p, X, Y))) return false;
+    }
+    return true;
+  };
+  // 左右的小物放在最邊邊的紙上（底下整片都是紙的那段的正中間），紙不夠放不下就藏起來，不放在中間的空白處
+  // 原本的高度放不下，就上下挪一點（最多 350px）找有紙、又不會壓到其他小物和花草的地方
+  const DECO_SHIFT = [0, -50, 50, -100, 100, -150, 150, -200, 200, -250, 250, -300, 300, -350, 350];
+  function fitDeco(papers, taken, W) {
+    const sy = window.scrollY;
     document.querySelectorAll('.dc.side').forEach(el => {
-      el.classList.remove('off'); el.style.removeProperty('--push');
-      // 旋轉後外框會變大，量實際距離，不夠 DECO_GAP 就再往外推
+      el.classList.remove('off'); el.style.removeProperty('--push'); el.style.removeProperty('--dy');
+      const L = el.classList.contains('side-L');
       const s = el.closest('.sheet, .masthead, section') || el.parentElement, sr = s.getBoundingClientRect();
-      let r = el.getBoundingClientRect();
-      const d = el.classList.contains('side-L') ? sr.left - r.right : r.left - sr.right;
-      if (d < DECO_GAP) { el.style.setProperty('--push', `${DECO_GAP * 2 - d}px`); r = el.getBoundingClientRect(); }
-      if (r.left < 6 || r.right > W - 6) el.classList.add('off');
+      const r = el.getBoundingClientRect();   // 旋轉後的外框
+      const [a, b] = L ? [8, sr.left - 16 - r.width] : [sr.right + 16, W - 8 - r.width];   // 左上角可以放的範圍
+      if (b < a) { el.classList.add('off'); return; }
+      for (const dy of DECO_SHIFT) {
+        const top = r.top + sy + dy;
+        if (top < 8) continue;
+        // 由外往內每 6px 試一次，找底下都是紙的最長一段，放在那段中間
+        let best = null, run = null;
+        for (let x = a; x <= b + .01; x += 6) {
+          if (onPaper(papers, x, top, r.width, r.height)) { run = run ? [run[0], x] : [x, x]; if (!best || run[1] - run[0] > best[1] - best[0]) best = run; }
+          else run = null;
+        }
+        if (!best) continue;
+        const left = (best[0] + best[1]) / 2, box = [left, top, left + r.width, top + r.height];
+        if (taken.some(([l, t, rr, bb]) => box[0] < rr + 10 && box[2] > l - 10 && box[1] < bb + 10 && box[3] > t - 10)) continue;
+        const d = left - r.left;
+        el.style.setProperty('--push', `${L ? DECO_GAP - d : DECO_GAP + d}px`);
+        el.style.setProperty('--dy', dy + 'px');
+        taken.push(box);
+        return;
+      }
+      el.classList.add('off');
     });
   }
 
-  // 背景：中間留底色，四周一圈拼貼紙片（放大、歪斜、露出多寡不一），邊緣點綴幾枝花草（固定亂數，每次排法一樣）
-  const FRAME = ['big-news', 'big-kraft', 'letter-a', 'big-book', 'news-fr', 'big-grid', 'big-script', 'news-eng', 'big-lined'];
-  const ASP = { 'big-news': 1.32, 'big-kraft': 1.08, 'letter-a': 1.32, 'big-book': 1.4, 'news-fr': 1.1, 'big-grid': 1.05, 'big-script': 1.26, 'news-eng': 1.17, 'big-lined': 1.24 };
-  // 底紙邊緣的花草：[素材, 寬, 左右, 在整頁高度的位置]
-  const EDGE_PLANTS = [['leaf-paper', 76, 0, .1],['sprig-d', 84, 1, .34], ['flower-dried', 96, 0, .6], ['sprig-a', 80, 1, .86]];
+  // 背景：中間留底色，四周的拼貼邊紙把畫面圍一圈（2026-12-19 使用者確認），邊緣點綴幾枝花草（固定亂數，每次排法一樣）
+  //  - 本來就有完整直角的紙放在四個角，直角對齊畫面的角
+  //  - 其他紙把完整的那一邊朝外（可以轉 90°，不轉成上下顛倒），沿著四邊一張疊一張，中間不留縫
+  //  - 網格紙細節少，放小一點；形狀不規則的紙只拿來疊在外圈上點綴
+  const ASP = Object.fromEntries(Object.keys(PAPER).map(n => [n, PAPER[n][0]]));
+  const GRID = new Set(['grid-sheet', 'grid-kraft', 'grid-strip']);
+  // 方向編號：0 上、1 右、2 下、3 左；角：0 左上、1 右上、2 右下、3 左下
+  // 四個角（依畫面左上、右上、右下、左下）：[紙, 紙本身完整的那個角]
+  const CORNER_PAPERS = [['coffee-letter', 0], ['lorem-aged', 0], ['news-band', 2], ['letter-johnson', 3]];
+  // 沿邊：[紙, 紙本身完整的那一邊]
+  const EDGE_PAPERS = [
+    ['stamp-letter', 3], ['grid-sheet', 3], ['letter-torn', 3], ['script-band', 1], ['type-wave', 3],
+    ['grid-kraft', 0], ['letter-johnson', 2], ['script-top', 0], ['grid-strip', 0], ['coffee-letter', 3],
+    ['lorem-aged', 3], ['news-band', 2],
+  ];
+  // 點綴：[紙, 左右, 在整頁高度的位置]
+  const ACCENT_PAPERS = [['news-collage', 0, .45], ['floral-strip', 1, .62]];
+  // 邊紙上的花草：[素材, 寬, 左右, 在整頁高度的位置, 高寬比, 莖底部在圖片寬度的哪裡]
+  // 擺放原則：莖底部是平切的，一律藏在一張邊紙底下，看起來是從紙下伸出來（不能露出切口）
+  const EDGE_PLANTS = [['larkspur', 70, 0, .1, 1.94, .19], ['statice', 74, 1, .34, 1.76, .45], ['yarrow', 62, 0, .6, 1.91, .49],
+    ['gypso-sprig', 96, 1, .86, 1.03, .42]];
   const bg = $('.scrapbg'), top_ = $('.scraptop'), site = $('.site');
   function scatter() {
     fitNames();
-    fitDeco();
     const W = document.documentElement.clientWidth, H = site.offsetTop + site.offsetHeight + 40;
     const gut = site.getBoundingClientRect().left;
     const k = W < 700 ? .6 : W < 1100 ? .8 : W > 1700 ? 1.15 : 1;
-    let s = 20261215, out = '';
+    let s = 20261215;
+    const parts = [];   // 依序疊上去的紙片和花草（後面的蓋前面的）
     const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
     const tilt = (a, b) => (rnd() < .5 ? -1 : 1) * (a + rnd() * (b - a));
     const put = (n, x, y, w, rot, cls = '') =>
@@ -171,50 +244,102 @@
     }
     // 旋轉後的外框有沒有碰到文字範圍
     const clear = (x, y, w, h, rot) => {
-      const a = Math.abs(rot * Math.PI / 180), cx = x + w / 2, cy = y + h / 2;
-      const hw = (w * Math.cos(a) + h * Math.sin(a)) / 2, hh = (w * Math.sin(a) + h * Math.cos(a)) / 2;
+      const a = rot * Math.PI / 180, co = Math.abs(Math.cos(a)), si = Math.abs(Math.sin(a)), cx = x + w / 2, cy = y + h / 2;
+      const hw = (w * co + h * si) / 2, hh = (w * si + h * co) / 2;
       return !txt.some(([l, t, r, b]) => cx + hw > l - M && cx - hw < r + M && cy + hh > t - M && cy - hh < b + M);
     };
-    const place = (n, x, y, w, h, rot) => { if (clear(x, y, w, h, rot)) out += put(n, x, y, w, rot); };
-    // 外圈紙片的位置基準、往內伸的範圍
-    const bx = narrow ? 10 : Math.round(Math.min(60, Math.max(24, gut * .18))), by = narrow ? 10 : Math.round(Math.min(48, bx * .8));
-    const amp = narrow ? 10 : Math.min(110, gut * .35);
+    const papers = [], plants = [];   // 放上去的紙片、花草（給 fitDeco 找紙的位置、避開花草）
+    const place = (n, x, y, w, h, rot) => {
+      if (!clear(x, y, w, h, rot)) return;
+      if (ASP[n]) { papers.push({ n, x, y, w, h, rot, at: parts.length }); parts.push(put(n, x, y, w, rot)); }
+    };
+    // 外圈的寬度（從畫面邊往內伸多深）；紙的外緣再多伸出畫面一點，看起來是從畫面外延伸進來
+    const band = narrow ? 16 : Math.max(70, Math.min(240, gut * .45)), over = narrow ? 8 : 28;
+    const turn = (from, to) => ((to - from) % 4 + 4) % 4 * 90;   // 把紙的第 from 邊（或角）轉到畫面的第 to 邊（或角）要順時針轉幾度
+    // 以「轉 90° 後看起來的大小」擺：cx, cy 是中心，th 是轉的角度
+    const lay = (n, th, cx, cy, w, jit) => { const h = w * ASP[n]; place(n, cx - w / 2, cy - h / 2, w, h, th + jit); };
+    // 紙片要大塊、少重疊（2026-12-19 使用者確認：不要碎碎的小紙、不要太頻繁重疊）
+    //  - 上下不另外排細條（頁首、頁尾的小字會讓它們被切成碎片），上下靠四個角收住
+    //  - 兩側每張沿邊至少 0.9 倍外圈寬，下一張只蓋住前一張的一小段
+    // 1. 先算四個角的大小（最後才畫，蓋在最上面）
+    const corners = CORNER_PAPERS.map(([n, c], t) => {
+      const th = turn(c, t), a = ASP[n], side90 = th % 180 === 90;
+      const L = band * 2 + over, w = a < 1 ? L : L / a, h = w * a, vw = side90 ? h : w, vh = side90 ? w : h;   // 長邊＝L
+      const cx = t === 0 || t === 3 ? vw / 2 - over : W - vw / 2 + over, cy = t < 2 ? vh / 2 - over : H - vh / 2 + over;
+      return { n, th, cx, cy, w, vh };
+    });
+    // 2. 左右兩邊：完整的邊朝外，從上面角落的紙下緣排到下面角落的紙上緣
     let i = 0;
-    // 1. 外圈拼貼：紙片放大、角度歪得比較多，每張露出多少不一定（多半一小條，偶爾露一大塊或只露一角）
-    const fw = (narrow ? 260 : 420) * k, reach = narrow ? 30 : amp + 150;
-    for (const side of [0, 1]) {
-      let y = -fw * (.3 + rnd() * .4);
-      while (y < H) {
-        const n = FRAME[i++ % FRAME.length], w = fw * (.7 + rnd() * .7), h = w * ASP[n];
-        const x = bx + 16 + rnd() * rnd() * reach - w;
-        place(n, side ? W - x - w : x, y, w, h, tilt(3, 24));
-        y += h * (narrow ? 1.5 : .3 + rnd() * .5);   // 手機只露一條細邊，放稀一點就好
+    for (const t of [3, 1]) {
+      const top = corners[t === 3 ? 0 : 1], bot = corners[t === 3 ? 3 : 2];
+      let pos = top.vh * .82 - over;
+      const end = H - bot.vh * .82 + over;
+      for (let guard = 0; pos < end && guard < 200; guard++) {
+        const [n, s] = EDGE_PAPERS[i++ % EDGE_PAPERS.length], th = turn(s, t);
+        if (th === 180) continue;   // 不上下顛倒
+        const a = ASP[n], side90 = th % 180 === 90;
+        const depth = band * (.85 + rnd() * .3) * (GRID.has(n) ? .7 : 1) + over;
+        // depth 是垂直於這一邊的大小；換算成圖片本身的寬 w，along 是沿著這一邊的長度
+        const w = side90 ? depth / a : depth, h = w * a, along = side90 ? w : h;
+        if (along < band * .9) continue;   // 太窄的會變成碎條，換下一張
+        if (end - pos < along * .45) break;   // 剩下的空間會被下面角落的紙蓋掉大半，就不放
+        const c = depth / 2 - over;
+        lay(n, th, t === 3 ? c : W - c, pos + along / 2, w, tilt(1.5, 5));
+        pos += along * (.78 + rnd() * .08);
       }
     }
-    for (const side of [0, 1]) {
-      let x = bx + rnd() * 120;
-      while (x < W - bx - 60) {
-        const n = FRAME[i++ % FRAME.length], w = fw * (.7 + rnd() * .6), h = w * ASP[n];
-        const show = 16 + rnd() * rnd() * (narrow ? 20 : 90);
-        const y = side ? H - by - show : by + show - h;
-        place(n, x, y, w, h, tilt(3, 24));
-        x += w * (.35 + rnd() * .45);
-      }
+    // 3. 點綴：形狀不規則的紙疊在外圈上
+    if (!narrow) for (const [n, side, f] of ACCENT_PAPERS) {
+      const w = band * (.9 + rnd() * .3), c = band * .45;
+      lay(n, 0, side ? W - c : c, 200 + (H - 400) * f, w, tilt(8, 30));
     }
-    // 四個角各疊兩張大的，角度更歪
-    for (const [cx, cy] of [[0, 0], [W, 0], [0, H], [W, H]]) for (let j = 0; j < 2; j++) {
-      const n = FRAME[i++ % FRAME.length], w = fw * (1.1 + rnd() * .4), h = w * ASP[n];
-      place(n, cx - w / 2 + (cx ? -1 : 1) * rnd() * 90, cy - h / 2 + (cy ? -1 : 1) * rnd() * 90, w, h, tilt(12, 38));
-    }
-    // 2. 上層：邊緣幾枝花草，不靠近文字
+    // 4. 四個角：紙本身的直角對齊畫面的角，只歪一點點
+    for (const p of corners) lay(p.n, p.th, p.cx, p.cy, p.w, tilt(1, 4));
+    // 5. 花草：莖底部塞在一張邊紙底下（放在那張紙前面，讓紙蓋住切口），花朵從紙的上緣伸出來，不靠近文字
+    const under = {};   // 第幾張紙底下要先放哪些花草
     if (gut > 90) {
-      for (const [n, w0, side, f] of EDGE_PLANTS) {
-        const w = w0 * k, x = bx - w * .45;
-        place(n, side ? W - x - w : x, 120 + (H - 360) * f, w, w * 1.3, tilt(4, 16));
+      for (const [n, w0, side, f, asp, sx0] of EDGE_PLANTS) {
+        const w = w0 * k, h = w * asp, hide = h * .14, X = side ? W - band * .45 : band * .45, want = 120 + (H - 360) * f;
+        const rot = tilt(4, 12), a = rot * Math.PI / 180, c = Math.cos(a), sn = Math.sin(a);
+        const dx = sx0 * w - w / 2, dy = h / 2;   // 莖底部離圖片中心多遠
+        const cand = papers.filter(p => (p.x + p.w / 2 < W / 2) === !side)
+          .sort((p, q) => Math.abs(p.y + p.h / 2 - want) - Math.abs(q.y + q.h / 2 - want));
+        // 花草身上的取樣點（莖底那一段以外）：轉成頁面座標
+        const body = (cx, cy) => { const pts = [];
+          for (let i = 0; i <= 5; i++) for (let j = 0; j <= 8; j++) {
+            const u = w * (.12 + .76 * i / 5) - w / 2, v = h * (.86 * j / 8) - h / 2;
+            pts.push([cx + u * c - v * sn, cy + u * sn + v * c]); }
+          return pts; };
+        let spot = null;
+        for (const p of cand) {
+          const r = Math.hypot(p.w, p.h) / 2, cy0 = p.y + p.h / 2;
+          const above = papers.filter(q => q.at >= p.at), below = papers.filter(q => q.at < p.at);
+          for (let Y = cy0 - r; Y < cy0 + r && !spot; Y += 4) {
+            // 莖底那一段（hide 長）要整段被這張紙蓋住
+            let ok = true;
+            for (let j = 0; j <= 4 && ok; j++) for (const ox of [-4, 0, 4]) if (!paperAt(p, X + ox, Y - hide + hide * j / 4)) { ok = false; break; }
+            if (!ok) continue;
+            const Yb = Y + 6, cx = X - (dx * c - dy * sn), cy = Yb - (dx * sn + dy * c), pts = body(cx, cy);
+            // 花朵和葉子：被上面的紙蓋到的不超過 15%，底下至少 60% 有紙墊著
+            const hid = pts.filter(([a, b]) => above.some(q => paperAt(q, a, b))).length / pts.length;
+            const held = pts.filter(([a, b]) => below.some(q => paperAt(q, a, b))).length / pts.length;
+            if (hid > .15 || held < .6 || !clear(cx - w / 2, cy - h / 2, w, h, rot)) continue;
+            const co = Math.abs(c), si = Math.abs(sn), hw = (w * co + h * si) / 2, hh = (w * si + h * co) / 2;
+            const box = [cx - hw, cy - hh, cx + hw, cy + hh];
+            if (!plants.some(b => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) spot = { p, cx, cy, box };
+          }
+          if (spot) break;
+        }
+        if (spot) {
+          const { p, cx, cy, box } = spot;
+          (under[p.at] = under[p.at] || []).push(put(n, cx - w / 2, cy - h / 2, w, rot));
+          plants.push(box);
+        }
       }
     }
+    fitDeco(papers, plants, W);
     bg.style.height = top_.style.height = H + 'px';
-    bg.innerHTML = out;
+    bg.innerHTML = parts.map((html, i) => (under[i] || []).join('') + html).join('');
     top_.innerHTML = '';
   }
   let st;
@@ -477,6 +602,7 @@
     drawDetail();
     modal.hidden = false;
     document.body.classList.add('locked');
+    placeWheel();
   }
   function closeDetail() {
     modal.hidden = true; document.body.classList.remove('locked');
@@ -504,6 +630,139 @@
     return out;
   };
   const diamonds = list => `<ul class="dia">${list.map(h => `<li><i style="--c:${esc(h)}"></i><code>${esc(h.toUpperCase())}</code></li>`).join('')}</ul>`;
+  // 色票輪盤：雕花金屬外框＋可轉的色票盤，插在詳情卡左邊後面，只露出左半邊（2026-12-18 使用者設計）
+  // 外圈＝色塊，內側每格寫部位＋色號；整圈排滿，顏色少的會重複，轉起來一直輪迴
+  const WHEEL_MIN = 8, WHEEL_EXT = 168 / 146;   // 至少 8 格（每格夠寬放兩行字）；外框尖端到圓心的距離 ÷ 外框半徑
+  const wPt = (r, a) => { const t = a * Math.PI / 180; return `${(r * Math.cos(t)).toFixed(2)} ${(r * Math.sin(t)).toFixed(2)}`; };
+  function wheelFrame() {
+    let f = '<circle class="cw-band" r="138" stroke="url(#cwMetal)"/><circle class="cw-edge" r="146"/><circle class="cw-edge" r="130"/>'
+      + '<circle class="cw-groove" r="142.6"/><circle class="cw-groove" r="133.4"/><circle class="cw-edge thin" r="149.5"/>';
+    // 外緣的小尖刺
+    for (let a = 22.5; a < 360; a += 45) f += `<path class="cw-orn" transform="rotate(${a})" d="M145-4L158 0L145 4Z"/>`;
+    // 一圈小圓珠（避開雕花的位置）
+    for (let a = 3; a < 360; a += 6) {
+      const d = a % 90, near = Math.min(d, 90 - d);
+      if (near > 15 && Math.abs(d - 45) > 7) f += `<circle class="cw-bead" r="1.5" transform="rotate(${a}) translate(138 0)"/>`;
+    }
+    // 斜角：四芒星
+    for (const a of [45, 135, 225, 315]) f += `<path class="cw-orn" transform="rotate(${a}) translate(138 0)" d="M0-12L2.6-2.6L15 0L2.6 2.6L0 12L-2.6 2.6L-11 0L-2.6-2.6Z"/><circle class="cw-bead" r="1.3" transform="rotate(${a}) translate(138 0)"/>`;
+    // 上下左右：羅盤星圓章＋向外的尖飾＋沿著外框的葉形尖刺
+    const star = [...Array(16)].map((_, i) => wPt(i % 2 ? 3 : (i % 4 ? 6 : 8.6), i * 22.5 - 90)).join('L');
+    for (const a of [0, 90, 180, 270]) f += `<g transform="rotate(${a}) translate(138 0)">
+      <path class="cw-orn" d="M0-12L-4-26L0-36L4-26ZM0 12L-4 26L0 36L4 26Z"/>
+      <path class="cw-orn" d="M10 0L17-5.5L30 0L17 5.5Z"/><circle class="cw-orn" cx="11" r="3.2"/>
+      <circle class="cw-orn" r="13"/><circle class="cw-edge" r="10"/><path class="cw-star" d="M${star}Z"/><circle class="cw-bead" r="1.6"/></g>`;
+    return f.replace(/class="cw-orn"/g, 'class="cw-orn" fill="url(#cwMetal)"');
+  }
+  function colorWheel(s) {
+    const groups = colorGroups(s), N = groups.reduce((n, g) => n + g.list.length, 0);
+    if (!N) return '';
+    const reps = Math.ceil(WHEEL_MIN / N), w = 360 / (N * reps), A0 = 258;   // 第一格從左上開始，往下排
+    const sector = (r0, r1, a0, a1) => `M${wPt(r1, a0)}A${r1} ${r1} 0 0 1 ${wPt(r1, a1)}L${wPt(r0, a1)}A${r0} ${r0} 0 0 0 ${wPt(r0, a0)}Z`;
+    const line = (r0, r1, a) => `<path class="cw-sep" d="M${wPt(r0, a)}L${wPt(r1, a)}"/>`;
+    // 每一格：部位名稱（小標，紫色）在上、色號（內文，白灰）在下，兩行都從外往內、靠左對齊（2026-12-18 使用者確認）
+    let out = '', k = 0;
+    for (let r = 0; r < reps; r++) for (const g of groups) {
+      const part = esc(tx(g.zh.join('｜'), g.en.join('/')));
+      g.list.forEach((h, j) => {
+        const a1 = A0 - k * w, a0 = a1 - w, mid = a1 - w / 2;
+        out += line(j ? 40 : 18, 130, a1);
+        out += `<path class="cw-sw" d="${sector(100, 130, a0, a1)}" fill="${esc(h)}"/>`;
+        out += `<g transform="rotate(${(mid - 180).toFixed(2)})"><text class="cw-part" x="-93" y="-5.6">${part}</text>`
+          + `<text class="cw-hex" x="-93" y="6">${esc(h.toUpperCase())}</text></g>`;
+        k++;
+      });
+    }
+    return `<svg class="cwheel" viewBox="-168 -168 336 336" aria-hidden="true">
+      <defs><linearGradient id="cwMetal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" class="m-hi"/><stop offset=".3" class="m-mid"/><stop offset=".5" class="m-lo"/><stop offset=".72" class="m-mid"/><stop offset="1" class="m-hi"/>
+      </linearGradient></defs>
+      <circle class="cw-hit" r="166"/>
+      <g class="cw-disk"><circle class="cw-disc" r="131"/><circle class="cw-rim" r="98"/>${out}
+        <circle class="cw-hub" r="7"/><circle class="cw-hub-dot" r="2.4"/></g>
+      <g class="cw-frame">${wheelFrame()}</g></svg>`;
+  }
+  // 輪盤位置：圓心在卡片左邊緣，卡片往右讓出空間；放不下就改用右欄的菱形色票列表
+  const wheelWrap = $('#cwheel');
+  const wheel = { rot: 0, vel: 0, raf: 0, drag: null, step: 30 };
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const turnWheel = () => { const d = $('.cw-disk', wheelWrap); if (d) d.setAttribute('transform', `rotate(${wheel.rot.toFixed(2)})`); };
+  function mountWheel(s) {
+    cancelAnimationFrame(wheel.raf); wheel.raf = 0; wheel.vel = 0; wheel.rot = 0;
+    const svg = colorWheel(s), N = colorGroups(s).reduce((n, g) => n + g.list.length, 0);
+    wheel.step = N ? 360 / (N * Math.ceil(WHEEL_MIN / N)) : 30;
+    wheelWrap.innerHTML = svg;
+    wheelWrap.dataset.on = svg ? '1' : '';
+    wheelWrap.style.animation = 'none'; void wheelWrap.offsetWidth; wheelWrap.style.animation = '';
+    placeWheel();
+  }
+  function placeWheel() {
+    modal.classList.remove('wheel-side'); folio.classList.remove('wheel-on');
+    folio.style.width = folio.style.marginLeft = '';
+    wheelWrap.hidden = true; document.body.classList.remove('cw-clean');
+    if (modal.hidden || !wheelWrap.dataset.on) return;
+    const vw = modal.clientWidth, vh = modal.clientHeight;
+    let pick = null;
+    for (const R of [180, 160, 140]) {
+      if (R * WHEEL_EXT * 2 > vh - 16 && R > 140) continue;
+      const G = Math.ceil(R * WHEEL_EXT - 4);   // 左邊要留的寬度：尖端離螢幕邊 10px，圓心在卡片邊往內 14px
+      let fw = Math.min(1000, vw - 48), L = Math.max((vw - fw) / 2, G);
+      if (vw - fw - L < 16) fw = vw - L - 16;
+      if (fw >= 820) { pick = { R, L, fw }; break; }
+    }
+    if (!pick) return;
+    modal.classList.add('wheel-side'); folio.classList.add('wheel-on');
+    folio.style.width = pick.fw + 'px'; folio.style.marginLeft = pick.L + 'px';
+    const photo = $('.window.big', folio), fr = folio.getBoundingClientRect(), pr = photo.getBoundingClientRect();
+    const reach = pick.R * WHEEL_EXT + 8, size = 336 * pick.R / 146;
+    let cy = folio.offsetTop + (pr.top + pr.height / 2 - fr.top);
+    cy = vh > reach * 2 ? Math.min(Math.max(cy, reach), vh - reach) : vh / 2;
+    const cx = folio.offsetLeft + 14, k = pick.R / 146;
+    Object.assign(wheelWrap.style, { width: size + 'px', left: (cx - size / 2) + 'px', top: (cy - size / 2) + 'px' });
+    wheelWrap.hidden = false;
+    // 全畫面紙紋在色塊那一圈挖空，色票才是原本的顏色
+    const rs = document.documentElement.style;
+    rs.setProperty('--cw-cx', cx + 'px'); rs.setProperty('--cw-cy', cy + 'px'); rs.setProperty('--cw-x', (cx + 4) + 'px');
+    rs.setProperty('--cw-r0', (99.6 * k) + 'px'); rs.setProperty('--cw-r1', (130.4 * k) + 'px');
+    document.body.classList.add('cw-clean');
+  }
+  window.addEventListener('resize', () => { if (!modal.hidden) placeWheel(); });
+  // 轉動：拖曳（放開後會慣性滑一下）、滑鼠滾輪、方向鍵
+  const wheelAngle = e => { const r = wheelWrap.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
+  const coast = () => {
+    if (Math.abs(wheel.vel) < .03) { wheel.raf = 0; return; }
+    wheel.rot += wheel.vel; wheel.vel *= .94; turnWheel(); wheel.raf = requestAnimationFrame(coast);
+  };
+  wheelWrap.addEventListener('pointerdown', e => {
+    e.preventDefault(); wheelWrap.focus({ preventScroll: true });   // 拖曳時不要選到字（仍可接著用方向鍵）
+    cancelAnimationFrame(wheel.raf); wheel.vel = 0;
+    wheel.drag = { a: wheelAngle(e), t: performance.now() };
+    wheelWrap.setPointerCapture(e.pointerId); wheelWrap.classList.add('grab');
+  });
+  wheelWrap.addEventListener('pointermove', e => {
+    if (!wheel.drag) return;
+    const a = wheelAngle(e), now = performance.now();
+    const d = ((a - wheel.drag.a + 540) % 360) - 180;
+    wheel.rot += d; wheel.vel = Math.max(-14, Math.min(14, d / Math.max(1, (now - wheel.drag.t) / 16)));
+    wheel.drag = { a, t: now }; turnWheel();
+  });
+  const endDrag = () => {
+    if (!wheel.drag) return;
+    if (performance.now() - wheel.drag.t > 80) wheel.vel = 0;
+    wheel.drag = null; wheelWrap.classList.remove('grab');
+    if (!reduceMotion.matches) wheel.raf = requestAnimationFrame(coast);
+  };
+  wheelWrap.addEventListener('pointerup', endDrag);
+  wheelWrap.addEventListener('pointercancel', endDrag);
+  wheelWrap.addEventListener('wheel', e => {
+    e.preventDefault(); cancelAnimationFrame(wheel.raf); wheel.vel = 0;
+    wheel.rot -= (e.deltaY || e.deltaX) * (e.deltaMode ? 12 : .12); turnWheel();
+  }, { passive: false });
+  wheelWrap.addEventListener('keydown', e => {
+    const d = { ArrowUp: 1, ArrowLeft: 1, ArrowDown: -1, ArrowRight: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault(); wheel.rot += d * wheel.step; turnWheel();
+  });
   // 靈感來源：一串符號（emoji），一個字一張線索卡
   const splitGlyphs = t => {
     const v = String(t || '').replace(/\s+/g, '');
@@ -513,15 +772,17 @@
   const inspoOf = s => splitGlyphs(s.inspo);
   // 簡單介紹：一行一段；「✦」開頭是小標，「──⋆✦⋆──」是分隔線
   const storyOf = s => lang === 'en' ? s.storyEn : s.story;
+  // 介紹裡不顯示表情符號（2026-12-18 使用者確認）；原本 emoji 開頭的短行（「🎭 個性」）改成跟「✦ 性格」一樣的小標
+  const EMOJI = /[\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}️‍]/gu;
   const storyHtml = t => String(t).replace(/\r/g, '').split('\n').map(l => {
-    const v = l.trim();
+    const raw = l.trim(), wasEmojiHead = raw.length <= 16 && /^\p{Extended_Pictographic}/u.test(raw);
+    const v = raw.replace(EMOJI, '').replace(/\s{2,}/g, ' ').trim();
+    if (wasEmojiHead && v) return `<p class="st-k"><i>✦</i>${esc(v)}</p>`;
     if (!v) return '<p class="st-gap"></p>';
     if (/^[─━—\-\s⋆⋅·✦*]+$/.test(v)) return `<p class="st-div">${esc(v)}</p>`;
     if (v.startsWith('✦')) return `<p class="st-k"><i>✦</i>${esc(v.slice(1).trim())}</p>`;
     // 「背景故事(可忽略)」這行也當小標，樣式跟「✦ 性格」一樣（原文不用加 ✦）
     if (v.length <= 40 && /^(背景故事|background story)/i.test(v)) return `<p class="st-k"><i>✦</i>${esc(v)}</p>`;
-    // 「🎭 個性」這種 emoji 開頭的短行＝段落大標
-    if (v.length <= 16 && /^\p{Extended_Pictographic}/u.test(v)) return `<p class="st-h">${esc(v)}</p>`;
     if (/^[-•・]\s*/.test(v)) return `<p class="st-li">${esc(v.replace(/^[-•・]\s*/, ''))}</p>`;
     return `<p>${esc(v)}</p>`;
   }).join('');
@@ -537,7 +798,6 @@
     const story = storyOf(s);
     $('#folioBody').innerHTML = `${deco('folio')}
       <div class="folio-art">
-        <img class="ftape" src="img/deco/washi-p19.webp" alt="" aria-hidden="true">
         <div class="art-frame"><div class="window big"><div class="photo">${art(s, true)}</div></div>
         ${s.status !== 'available' ? seal(s.status) : ''}</div>
         <p class="caption">${tx('— 圖為示意，認領後交付無浮水印高解析檔 —', '— Preview only. Adopters receive the full-res file without watermark —')}</p>
@@ -549,8 +809,7 @@
         <div class="id-line"><h2 id="folioTitle" class="display-id">${s.id}</h2><span class="id-race">${raceEn(s)}</span></div>
         <p class="folio-name">${pName(s) ? esc(pName(s)) : unnamed()} <span>${s.sex}</span> · ${raceName(s)}</p>
         <hr class="dash">
-        <table class="traits colors">${colorRows}</table>
-        <hr class="dash">
+        ${colorRows ? `<div class="colors-list"><table class="traits colors">${colorRows}</table><hr class="dash"></div>` : ''}
         ${story ? `<div class="story">${storyHtml(story)}</div>` : ''}
         ${pNote(s) ? `<p class="note">${tx(`「${esc(pNote(s))}」`, `“${esc(pNote(s))}”`)}</p>` : ''}
         <div class="deal">
@@ -580,6 +839,7 @@
     }
     $('#prevBtn').hidden = openList.length < 2;
     $('#nextBtn').hidden = openList.length < 2;
+    mountWheel(s);
     $('[data-copy]', modal).addEventListener('click', () => {
       const text = auc
         ? tx(`你好，我想詢問競標的 ${s.id}${s.name ? `（${s.name}）` : ''}`, `Hi! I have a question about the auction for ${s.id}${s.nameEn ? ` (${s.nameEn})` : ''}.`)
