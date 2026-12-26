@@ -11,13 +11,14 @@ window.SITE = {
   taglineEn: 'Original Ponies · Adoption Catalogue',
   artist: 'Mian Mian',          // 規則裡「註明設計者」用的名字
   contact: [
-    { type: 'Facebook', value: 'Mian Mian' },
+    { type: 'Facebook', value: 'Mian Mian', url: 'https://www.facebook.com/mian.mian.459393/' },
     { type: 'Instagram', value: '@mian_mian1205', url: 'https://www.instagram.com/mian_mian1205/' }
   ],
   // 委託資訊：填上網址後，認領方式下面會出現「委託資訊」連結（留空就不顯示）
   commission: { url: 'https://clair24552015.wixsite.com/mysite' },
   currency: 'NT$',
   watermark: 'SAMPLE',          // 示意剪影和「之後上傳」的圖都會印上這段字（已上傳的圖不會跟著改）
+  url: 'https://mian-mian1205.github.io/adoption-archive/',   // 網站網址，分享預覽圖要用完整網址（最後要有 /）
   // GitHub 存檔設定：網站放上 GitHub 後填入帳號與倉庫名稱
   github: { owner: 'Mian-mian1205', repo: 'adoption-archive', branch: 'main' }
 };
@@ -83,15 +84,15 @@ window.SPECIES = {
   // color：種族代表色（深一點，米色紙上才看得清楚）；icon：圖示代碼（在 index.html 的 symbol）
   races: {
     earth:      { name: '陸馬',   en: 'Earth Pony',  icon: 'shoe',    color: '#8a6a45', desc: '沒有角也沒有翅膀，力氣大、踏實可靠，和土地與植物特別親近。', descEn: 'No horn and no wings. Strong, steady and especially close to the land and plants.' },
-    pegasus:    { name: '天馬',   en: 'Pegasus',     icon: 'feather', color: '#5b7386', desc: '背上長著羽翼，能飛上天空、踩在雲上。', descEn: 'Feathered wings let them fly through the sky and walk on clouds.' },
+    pegasus:    { name: '天馬',   en: 'Pegasus',     icon: 'feather', color: '#5b7386', desc: '背上長著羽翼，能飛上天空、踩在雲上，還能操控天氣。', descEn: 'Feathered wings let them fly through the sky and walk on clouds. They can control the weather too.' },
     unicorn:    { name: '獨角獸', en: 'Unicorn',     icon: 'horn',    color: '#85729a', desc: '額前有一支角，可以透過角施展魔法。', descEn: 'A single horn on the forehead channels their magic.' },
-    alicorn:    { name: '天角獸', en: 'Alicorn',     icon: 'crown',   color: '#a87b2c', desc: '同時擁有角與羽翼，非常稀少。', descEn: 'Both a horn and wings. Very rare.' },
-    bat:        { name: '蝙蝠馬', en: 'Bat Pony',    icon: 'batwing', color: '#4f4a63', desc: '蝠翼、尖耳和簇毛，習慣在夜裡活動。', descEn: 'Leathery wings, pointed ears and ear tufts. Most active at night.' },
-    kirin:      { name: '麒麟',   en: 'Kirin',       icon: 'flame',   color: '#a5584a', desc: '有角與鱗片、蓬鬆的鬃毛和獅子般的尾巴。', descEn: 'Horns and scales, a fluffy mane and a lion-like tail.' },
+    alicorn:    { name: '天角獸', en: 'Alicorn',     icon: 'crown',   color: '#a87b2c', desc: '同時擁有角、羽翼和陸馬般的力量，非常稀少。', descEn: 'A horn, wings and the strength of an earth pony. Very rare.' },
+    bat:        { name: '蝙蝠馬', en: 'Bat Pony',    icon: 'batwing', color: '#4f4a63', desc: '有蝠翼和尖耳，習慣在夜裡活動。', descEn: 'Leathery wings and pointed ears. Most active at night.' },
+    kirin:      { name: '麒麟',   en: 'Kirin',       icon: 'flame',   color: '#a5584a', desc: '有角與鱗片、蓬鬆的鬃毛和獅子般的尾巴，極度憤怒時全身會燃起火焰。', descEn: 'Horns and scales, a fluffy mane and a lion-like tail. Extreme anger sets their whole body ablaze.' },
     seapony:    { name: '海馬',   en: 'Seapony',     icon: 'wave',    color: '#4f7f7d', desc: '下半身是魚尾，帶著鰭與鱗，生活在海裡。', descEn: 'A fish tail with fins and scales. They live in the sea.' },
-    zebra:      { name: '斑馬',   en: 'Zebra',       icon: 'stripes', color: '#3e3129', desc: '全身條紋、豎直的短鬃，熟悉草藥與古老的知識。', descEn: 'Striped all over with a short upright mane. Wise in herbs and old lore.' },
-    hippogriff: { name: '鷹馬',   en: 'Hippogriff',  icon: 'beak',    color: '#857447', desc: '前半身像鷹、後半身像馬，有喙也有翅膀。', descEn: 'Eagle in front and horse behind, with a beak and wings.' },
-    changeling: { name: '幻形靈', en: 'Changeling',  icon: 'bug',     color: '#5f7048', desc: '甲殼與透明蟲翅，腳上有孔洞，可以變換外形。', descEn: 'A shell-like body, clear insect wings and holey legs. They can change shape.' },
+    zebra:      { name: '斑馬',   en: 'Zebra',       icon: 'stripes', color: '#3e3129', desc: '身體遍布條紋，熟悉草藥與古老的知識。', descEn: 'Striped all over. Wise in herbs and old lore.' },
+    hippogriff: { name: '鷹馬',   en: 'Hippogriff',  icon: 'beak',    color: '#857447', desc: '前半身像鷹、後半身像馬，有喙也有翅膀，有些能變身成海馬。', descEn: 'Eagle in front and horse behind, with a beak and wings. Some can turn into seaponies.' },
+    changeling: { name: '幻形靈', en: 'Changeling',  icon: 'bug',     color: '#5f7048', desc: '可以變換外形。蛻變前是黑色甲殼、四肢有孔洞；蛻變後孔洞消失，全身色彩鮮豔。', descEn: 'They can change shape. Before metamorphosis: a black shell and holes in the legs. After: no holes, and bright, vivid colours.' },
     special:    { name: '混種馬/特殊種', en: 'Hybrid / Special', icon: 'spark', color: '#9a5b78', desc: '混合其他生物的特徵，或不屬於以上任何種族的特別孩子。', descEn: 'Ponies that mix in traits from other creatures, or don’t fit any race above.' }
   }
 };
@@ -100,7 +101,9 @@ window.SPECIES = {
 window.STATUS = {
   available: { name: '開放認領', en: 'Available', color: '#5f7048' },
   hold:      { name: '保留中',   en: 'On Hold',   color: '#a87b2c' },
-  adopted:   { name: '已認領',   en: 'Adopted',   color: '#a5584a' }
+  adopted:   { name: '已認領',   en: 'Adopted',   color: '#a5584a' },
+  // 籌備中＝首頁的預告卡，不算進收錄數，也不會出現在目錄
+  upcoming:  { name: '籌備中',   en: 'Coming Soon', color: '#8a6a45' }
 };
 
 // 販售方式：定價直接認領，或競標（起標價 start、每標 step、買斷價＝price、競標貼文 post）

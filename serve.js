@@ -1,6 +1,6 @@
 // 本機預覽用的小伺服器：node serve.js → http://127.0.0.1:8790
 // 另外模擬 GitHub 的檔案 API（/__gh/...），讓管理模式可以在本機先試用，存檔會直接寫進這個資料夾。
-// 只允許寫入 data/ 和 img/ponies/。
+// 只允許寫入 data/、img/ponies/ 和分享頁（p/、img/share/）。
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const root = __dirname, port = 8790;
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.webp': 'image/webp' };
@@ -18,7 +18,7 @@ function mockGitHub(req, res, p) {
     return fs.readFile(file, (err, buf) => err ? json(res, 404, { message: 'Not Found' })
       : json(res, 200, { path: rel, sha: sha(buf), encoding: 'base64', content: buf.toString('base64') }));
   }
-  if (!/^(data\/|img\/ponies\/)/.test(rel)) return json(res, 403, { message: '本機模擬只允許寫入 data/ 和 img/ponies/' });
+  if (!/^(data\/|img\/ponies\/|img\/share\/|p\/)/.test(rel)) return json(res, 403, { message: '本機模擬只允許寫入 data/、img/ponies/、img/share/ 和 p/' });
   let body = '';
   req.on('data', c => (body += c));
   req.on('end', () => {

@@ -52,7 +52,7 @@
     `<path d="M${x} ${y - r} L${x + r * .22} ${y - r * .22} L${x + r} ${y} L${x + r * .22} ${y + r * .22} L${x} ${y + r} L${x - r * .22} ${y + r * .22} L${x - r} ${y} L${x - r * .22} ${y - r * .22} Z" fill="${c}" opacity="${o}"/>`;
 
   window.drawCreature = function (s, opts = {}) {
-    const p = s.palette, t = s.traits, R = Object.assign({}, ...(s.races || [s.race]).map(r => RACE[r] || {}));  // 混種：特徵合在一起
+    const p = s.palette || {}, t = s.traits, R = Object.assign({}, ...(s.races || [s.race]).map(r => RACE[r] || {}));  // 混種：特徵合在一起
     const id = 'pn' + (++uid), ink = `url(#${id}g)`;
     const legs = R.fish ? [80, 93] : [80, 93, 130, 143];
     const legPath = x => (R.beak && x < 100 ? talon(x) : leg(x));
@@ -75,7 +75,8 @@
     if (R.stripes) pat += `<g fill="none" stroke="${LIGHT}" stroke-width="3.2">${[86, 98, 110, 122, 134, 146].map(x => `<path d="M${x} 88C${x - 6} 104 ${x + 4} 118 ${x - 2} 138"/>`).join('')}<path d="M70 70C78 72 84 70 90 66M68 84C76 86 84 84 92 78M68 98C76 100 84 98 94 92M80 140H90M80 150H92M130 140H142M130 152H143"/></g>`;
     if (R.scales) pat += `<g fill="none" stroke="${LIGHT}" stroke-width=".9">${Array.from({ length: 14 }, (_, i) => `<path d="M${80 + (i % 7) * 10} ${148 + Math.floor(i / 7) * 8}a4 4 0 0 0 8 0"/>`).join('')}</g>`;
 
-    const sw = (window.PALETTE || []).map(([k], i) =>
+    if (opts.tease) pat = '';   // 籌備中的預告：只給輪廓，不透露花紋和配色
+    const sw = opts.tease ? '' : (window.PALETTE || []).map(([k], i) =>
       `<rect x="${62 + i * 16}" y="184" width="12" height="8" fill="${p[k]}" stroke="${GOLD}" stroke-width=".6"/>`).join('');
     const wm = opts.watermark
       ? `<text x="100" y="108" text-anchor="middle" transform="rotate(-20 100 100)" font-family="'Cormorant Garamond', serif"
